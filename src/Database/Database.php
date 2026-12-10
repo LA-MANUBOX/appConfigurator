@@ -27,12 +27,14 @@ class Database
                         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                     ]
                 );
+                // Permet d'activer la vérification des clés étrangères désactivée par défaut dans SQLite.
+                self::$instance->exec('PRAGMA foreign_keys = ON;');
             } catch (PDOException $error) {
                 var_dump($error);
                 die;
             }
         }
-
+        
         return self::$instance;
     }
 }
