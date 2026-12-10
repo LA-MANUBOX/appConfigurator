@@ -1,0 +1,15 @@
+{
+    "name": "jaray/app-configurator",
+    "autoload": {
+        "psr-4": {
+            "manubox\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "TarratteRaphael",
+            "email": "raphtrt80@gmail.com"
+        }
+    ],
+    "require": {}
+}
