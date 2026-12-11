@@ -22,12 +22,12 @@ class CustomersModel
     /** 
      * On récupère un client à partir de son email, ou false s'il n'existe pas.
      */
-    public function getCustomerByEmail(string $email): array
+    public function getCustomerByEmail(string $email): array|false
     {
         $stmt = $this->pdo->prepare('SELECT * FROM `customers` WHERE `customers`.`email` = ?');
-        $stmt->execute();
+        $stmt->execute([$email]);
 
-        return $stmt->fetchAll();
+        return $stmt->fetch();
     }
 
     /** 
