@@ -22,9 +22,9 @@ class ObjectsModel
     /** 
      * On récupère les objets d'une catégorie, triés par nom. 
      */
-    public function getObjectsByCategories(int $categoyId): array
+    public function getObjectsByCategory(int $categoyId): array
     {
-        $stmt = $this->pdo->prepare('SELECT * FROM `objects` SELECT * FROM `objects` WHERE `objects`.`category_id` = ? ORDER BY `name`');
+        $stmt = $this->pdo->prepare('SELECT * FROM `objects` WHERE `objects`.`category_id` = ? ORDER BY `name`');
         $stmt->execute([$categoyId]);
 
         return $stmt->fetchAll();
