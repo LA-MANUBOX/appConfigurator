@@ -36,6 +36,7 @@ class QuoteItemsModel
     public function getQuoteItems(int $quoteId): array
     {
         $stmt = $this->pdo->prepare('SELECT `quote_items`.`quantity`, `objects`.* FROM `quote_items` INNER JOIN `objects` ON `quote_items`.`object_id` = `objects`.`id` WHERE `quote_items`.`quote_id` = ? ORDER BY `objects`.`name`');
+        $stmt->execute([$quoteId]);
 
         return $stmt->fetchAll();
     }
