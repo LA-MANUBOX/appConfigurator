@@ -34,7 +34,7 @@ if (!$object || !$box) {
 
 // 2. Écritures : client, devis, lignes
 $customers = new CustomersModel();
-$email = 'test' . uniqid() . '@example.com'; // un email différent à chaque lancement (UNIQUE)
+$email = 'test' . uniqid() . '@gmail.com'; // un email différent à chaque lancement (UNIQUE)
 $customerId = $customers->createCustomer('Client Test', $email, '0601020304');
 var_dump($customerId);
 var_dump($customers->getCustomerByEmail($email));
