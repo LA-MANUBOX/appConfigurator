@@ -29,6 +29,11 @@ class BoxesController
      */
     public function recommend(): void
     {
-        
+        $objectRow = $this->objectsModel->getObject(1);
+        $boxRows = $this->boxesModel->getBoxes();
+
+        if (!$objectRow) {
+            die("L'objet 1 n'existe pas en base.");
+        }
     }
 }
