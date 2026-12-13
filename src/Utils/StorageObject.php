@@ -12,7 +12,7 @@ class StorageObject
     private int $lengthCm;
     private int $widthCm;
     private int $heightCm;
-    private string $image;
+    private ?string $image;
 
     public function __construct(int $id, string $name, int $lengthCm, int $widthCm, int $heightCm, string $image)
     {
