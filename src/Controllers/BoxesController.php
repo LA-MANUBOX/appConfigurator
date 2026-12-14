@@ -57,10 +57,6 @@ class BoxesController
         $loading->addItem($object);
         $loading->addItem($object);
 
-        for ($i = 0; $i < 30; $i++) {
-            $loading->addItem($object);
-        }
-
         $volume = $loading->calculateTotalVolume(1.2);
 
         $boxRecommender = new BoxRecommender();
