@@ -12,4 +12,10 @@
             </ul>
         <?php endif; ?> 
     </section>
-<?php endforeach; ?>    
+    <?php endforeach; ?>    
+    <div>
+        <ul>
+            <li><a href="?page=box">Voir le chargement</a>
+</li>
+        </ul>
+    </div>
