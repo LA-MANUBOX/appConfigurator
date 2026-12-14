@@ -1,4 +1,6 @@
 <?php
+
+use manubox\Controllers\QuotesController;
 session_start();
 
 require_once __DIR__ . '/vendor/autoload.php';
@@ -11,11 +13,13 @@ $page = $_GET['page'] ?? '';
 
 $boxesController = new BoxesController();
 $objectsController = new ObjectsController();
+$quotesController = new QuotesController();
 
 match ($page) {
     '', 'home' => $objectsController->list(),
     'box' => $boxesController->recommend(),
     'add' => $objectsController->add(),
     'remove' => $objectsController->remove(),
+    'quote' => $quotesController->create(),
     default => $objectsController->list()
 };
