@@ -29,18 +29,7 @@ class BoxesController
      */
     public function recommend(): void
     {
-        $objectRow = $this->objectsModel->getObject(1);
         $boxRows = $this->boxesModel->getBoxes();
-
-        $object= new StorageObject(
-            $objectRow['id'],
-            $objectRow['name'],
-            $objectRow['length_cm'],
-            $objectRow['width_cm'],
-            $objectRow['height_cm'],
-            $objectRow['image']
-        );
-
         $boxes = [];
         foreach($boxRows as $row) {
             $boxes[] = new Box (
@@ -49,20 +38,35 @@ class BoxesController
                 $row['monthly_price']
             );
         }
-        // if (!$objectRow) {
-        //     die("L'objet 1 n'existe pas en base.");
-        // }
 
         $loading = new Loading();
-        $loading->addItem($object);
-        $loading->addItem($object);
+
+        foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
+            $objectRow = $this->objectsModel->getObject($id);
+
+            if (!$objectRow) {
+                continue;
+            }
+
+            $object= new StorageObject(
+                $objectRow['id'],
+                $objectRow['name'],
+                $objectRow['length_cm'],
+                $objectRow['width_cm'],
+                $objectRow['height_cm'],
+                $objectRow['image']
+            );
+
+            for ($i = 0; $i < $quantity; $i++) {
+                $loading->addItem($object);
+            }
+        }
 
         $volume = $loading->calculateTotalVolume(1.2);
+        $isEmpty = empty($loading->getItems());
 
         $boxRecommender = new BoxRecommender();
         $boxRecommended = $boxRecommender->recommend($volume, $boxes);
-
-
 
         $title = 'Recommandation';
         $heading = 'Votre chargement';
