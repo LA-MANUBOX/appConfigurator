@@ -63,7 +63,8 @@ class BoxesController
         }
 
         $volume = $loading->calculateTotalVolume(1.2);
-        $isEmpty = empty($loading->getItems());
+        $items = $loading->getItems();
+        $isEmpty = empty($items);
 
         $boxRecommender = new BoxRecommender();
         $boxRecommended = $boxRecommender->recommend($volume, $boxes);
@@ -71,7 +72,7 @@ class BoxesController
         $title = 'Recommandation';
         $heading = 'Votre chargement';
 
-        ViewUtils::renderViews('boxes/recommendation', compact('title', 'heading', 'volume', 'boxRecommended'));
+        ViewUtils::renderViews('boxes/recommendation', compact('title', 'heading', 'volume', 'boxRecommended', 'isEmpty', 'items'));
 
     }
 }

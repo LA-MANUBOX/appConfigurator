@@ -43,7 +43,22 @@ class ObjectsController
         $id = (int) $_GET['id'];
 
         $_SESSION['loading'][$id] = ($_SESSION['loading'][$id] ?? 0) + 1;
-            
+
+        header('Location: ?page=box');
+        exit;
+    }
+
+    public function remove(): void
+    {
+        $id = (int) $_GET['id'];
+
+        if(isset($_SESSION['loading'][$id])) {
+            if ($_SESSION['loading'][$id] > 1) {
+                $_SESSION['loading'][$id] = ($_SESSION['loading'][$id]) - 1;
+            } else {
+                    unset($_SESSION['loading'][$id]);
+                }
+        }
         header('Location: ?page=box');
         exit;
     }
