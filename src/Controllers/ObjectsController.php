@@ -37,4 +37,14 @@ class ObjectsController
 
         ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory'));
     }
+
+        public function add(): void
+    {
+        $id = (int) $_GET['id'];
+
+        $_SESSION['loading'][$id] = ($_SESSION['loading'][$id] ?? 0) + 1;
+            
+        header('Location: ?page=box');
+        exit;
+    }
 }
