@@ -8,6 +8,7 @@
                 <?php foreach ($objects as $object): ?>
                 <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</li>
                 <a href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
+                <a href="?page=remove&id=<?= $object['id'] ?>">Retirer</a>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?> 
