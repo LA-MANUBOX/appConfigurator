@@ -16,5 +16,6 @@ match ($page) {
     '', 'home' => $objectsController->list(),
     'box' => $boxesController->recommend(),
     'add' => $objectsController->add(),
+    'remove' => $objectsController->remove(),
     default => $objectsController->list()
 };

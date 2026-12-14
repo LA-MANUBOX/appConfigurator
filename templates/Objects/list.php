@@ -6,7 +6,7 @@
         <?php else: ?>
             <ul>
                 <?php foreach ($objects as $object): ?>
-                <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm × largeur <?= $object['width_cm'] ?>cm × hauteur <?= $object['height_cm'] ?>cm)</li>
+                <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</li>
                 <a href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
                 <?php endforeach; ?>
             </ul>
