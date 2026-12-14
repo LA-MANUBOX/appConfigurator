@@ -15,6 +15,10 @@ class BoxRecommender
      */
     public function recommend(float $volume, array $boxes): array
     {
+        if (empty($boxes)) {
+            return [];
+        }
+
         usort($boxes, function ($boxA, $boxB) {
             return $boxA->getVolumeM3() <=> $boxB->getVolumeM3();
         });
@@ -24,6 +28,16 @@ class BoxRecommender
                 return [$box];
             }
         }
+
+        $largestBox = end($boxes);
+        $remainingVolume = $volume - $largestBox->getVolumeM3();
+
+        foreach ($boxes as $box) {
+            if ($box->canContain($remainingVolume)) {
+                return [$largestBox, $box];
+            }
+        }
+        
         return [];
     }
 }
