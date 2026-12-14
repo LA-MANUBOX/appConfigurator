@@ -1,0 +1,40 @@
+<?php
+
+namespace manubox\Controllers;
+
+use manubox\Models\CategoriesModel;
+use manubox\Models\ObjectsModel;
+use manubox\Utils\ViewUtils;
+
+/**
+ * Gère l'affichage de la bibliothèque d'objets.
+ */
+class ObjectsController
+{
+    private ObjectsModel $objectsModel;
+    private CategoriesModel $categoriesModel;
+
+    public function __construct()
+    {
+        $this->objectsModel = new ObjectsModel();
+        $this->categoriesModel = new CategoriesModel();
+    }
+
+     /**
+     * Affiche les objets classés par pièce.
+     */
+    public function list(): void {
+
+        $categories = $this->categoriesModel->getCategories();
+
+        $objectsByCategory = [];
+        foreach($categories as $category) {
+            $objectsByCategory[$category['name']] = $this->objectsModel->getObjectsByCategory($category['id']);
+        }
+
+        $title = 'Bibliothèque';
+        $heading = "Choisissez vos objets";
+
+        ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory'));
+    }
+}
