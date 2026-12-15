@@ -1,22 +1,33 @@
-<?php foreach ($objectsByCategory as $categoryName => $objects): ?>
-    <section>
-        <h2><?= htmlspecialchars($categoryName) ?></h2>
-        <?php if(empty($objects)): ?>
-            <p>Votre pièce est sans objets</p>
+<div class="Library">
+    <?php foreach ($objectsByCategory as $categoryName => $objects): ?>
+        <div class="library__objects">
+            <h2><?= htmlspecialchars($categoryName) ?></h2>
+            <?php if(empty($objects)): ?>
+                <p>Votre pièce est sans objets</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach ($objects as $object): ?>
+                    <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</li>
+                    <a href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
+                    <a href="?page=remove&id=<?= $object['id'] ?>">Retirer</a>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?> 
+        </div>
+        <?php endforeach; ?>    
+
+    <aside class="cart">
+        <h2>Mon chargement</h2>
+
+        <?php if (empty($cart)): ?>
+            <p>Aucun objet pour l'instant.</p>
         <?php else: ?>
             <ul>
-                <?php foreach ($objects as $object): ?>
-                <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</li>
-                <a href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
-                <a href="?page=remove&id=<?= $object['id'] ?>">Retirer</a>
+                <?php foreach ($cart as $line): ?>
+                    <li><?= htmlspecialchars($line['name']) ?> x<?= $line['quantity'] ?></li>
                 <?php endforeach; ?>
             </ul>
-        <?php endif; ?> 
-    </section>
-    <?php endforeach; ?>    
-    <div>
-        <ul>
-            <li><a href="?page=box">Voir le chargement</a>
-</li>
-        </ul>
-    </div>
+            <a href="?page=box">Voir le chargement</a>
+        <?php endif; ?>
+    </aside>
+</div>
