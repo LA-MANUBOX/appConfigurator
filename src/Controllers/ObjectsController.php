@@ -32,10 +32,21 @@ class ObjectsController
             $objectsByCategory[$category['name']] = $this->objectsModel->getObjectsByCategory($category['id']);
         }
 
+        $cart = [];
+        foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
+            $row = $this->objectsModel->getObject($id);
+
+            if (!$row) {
+                continue;
+            }
+
+            $cart[] = ['name' => $row['name'], 'quantity' => $quantity];
+        }
+
         $title = 'Bibliothèque';
         $heading = "Choisissez vos objets";
 
-        ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory'));
+        ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory', 'cart'));
     }
 
         public function add(): void
@@ -44,7 +55,7 @@ class ObjectsController
 
         $_SESSION['loading'][$id] = ($_SESSION['loading'][$id] ?? 0) + 1;
 
-        header('Location: ?page=box');
+        header('Location: ?page=home');
         exit;
     }
 
@@ -59,7 +70,7 @@ class ObjectsController
                     unset($_SESSION['loading'][$id]);
                 }
         }
-        header('Location: ?page=box');
+        header('Location: ?page=home');
         exit;
     }
 }
