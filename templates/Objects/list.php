@@ -1,43 +1,45 @@
 <div class="Library">
     <?php foreach ($objectsByCategory as $categoryName => $objects): ?>
-        <div class="library__objects">
-            <h2><?= htmlspecialchars($categoryName) ?></h2>
+        <section class="library__room">
+            <h2 class="library__title"><?= htmlspecialchars($categoryName) ?></h2>
             <?php if(empty($objects)): ?>
-                <p>Votre pièce est sans objets</p>
+                <p class="library__empty">Votre pièce est sans objets</p>
             <?php else: ?>
-                <ul>
+                <ul class="livrary__list">
                     <?php foreach ($objects as $object): ?>
-                    <li><?= htmlspecialchars($object['name'])?> (Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</li>
-                    <a href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
-                    <a href="?page=remove&id=<?= $object['id'] ?>">Retirer</a>
+                        <li class="library__item">
+                            <span class="library__name"><?= htmlspecialchars($object['name'])?></span>
+                            <span class="library__dimensions">(Longueur <?= $object['length_cm'] ?>cm x largeur <?= $object['width_cm'] ?>cm x hauteur <?= $object['height_cm'] ?>cm)</span>
+                            <a class="library__action library__action--add" href="?page=add&id=<?= $object['id'] ?>">Ajouter</a>
+                            <a class="library__action library__action--remove" href="?page=remove&id=<?= $object['id'] ?>">Retirer</a>
+                        </li>
                     <?php endforeach; ?>
                 </ul>
             <?php endif; ?> 
-        </div>
+        </section>
         <?php endforeach; ?>    
 
     <aside class="cart">
-        <h2>Mon chargement</h2>
+        <h2 class="cart_title">Mon chargement</h2>
 
         <?php if (empty($cart)): ?>
-            <p>Aucun objet pour l'instant.</p>
+            <p class="cart_empty">Aucun objet pour l'instant.</p>
         <?php else: ?>
-            <ul>
+            <ul class="cart__list">
                 <?php foreach ($cart as $line): ?>
-                    <li><?= htmlspecialchars($line['name']) ?> x<?= $line['quantity'] ?></li>
+                    <li class="cart__item"><?= htmlspecialchars($line['name']) ?> x<?= $line['quantity'] ?></li>
                 <?php endforeach; ?>
             </ul>
 
-             <p>Volume estimé : <?= round($volume, 2) ?> m³</p>
+             <p class="cart__volume">Volume estimé : <?= round($volume, 2) ?> m³</p>
 
             <?php if ($capacity > 0): ?>
-                <progress value="<?= round($volume, 2) ?>" max="<?= $capacity ?>"></progress>
-                <p><?= round($volume, 2) ?> / <?= $capacity ?> m³ de box</p>
+                <progress class="cart__progress" value="<?= round($volume, 2) ?>" max="<?= $capacity ?>"></progress>
+                <p class="cart__capacity"><?= round($volume, 2) ?> / <?= $capacity ?> m³ de box</p>
             <?php else: ?>
-                <p>Trop volumineux pour deux box.</p>
+                <p class="cart__capacity">Trop volumineux pour deux box.</p>
             <?php endif; ?>
-            <a href="?page=box">Voir le chargement</a>
+            <a class="cart__link" href="?page=box">Voir le chargement</a>
         <?php endif; ?>
     </aside>
 </div>
-                
