@@ -44,6 +44,11 @@ class QuotesController
      */
     public function create(): void
 {
+    if (empty($_SESSION['loading'])) {
+        header('location: ?page=box');
+        exit;
+    }
+
     $errors = [];
     $old = ['name' => '', 'email' => '', 'phone' => '', 'start_date' => '', 'duration_months' => ''];
 
@@ -96,39 +101,45 @@ class QuotesController
             $errors[] = "La durée doit être d'au moins 1 mois.";
         }
 
+         $loading = new Loading();
+
+        foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
+            $objectRow = $this->objectsModel->getObject($id);
+
+            if (!$objectRow) {
+                continue;
+            }
+
+            $object = new StorageObject(
+                $objectRow['id'],
+                $objectRow['name'],
+                $objectRow['length_cm'],
+                $objectRow['width_cm'],
+                $objectRow['height_cm'],
+                $objectRow['image']
+            );
+
+            for ($i = 0; $i < $quantity; $i++) {
+                $loading->addItem($object);
+            }
+        }
+
+        $volume = $loading->calculateTotalVolume(1.2);
+
+        $boxes = [];
+        foreach ($this->boxesModel->getBoxes() as $row) {
+            $boxes[] = new Box($row['id'], $row['volume_m3'], $row['monthly_price']);
+        }
+
+        $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
+
+        if (!$boxRecommended) {
+            $errors[] = 'Votre chargement est trop volumineux pour deux box.';
+        }
+
         if (empty($errors)) {
 
-            $loading = new Loading();
-
-            foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
-                $objectRow = $this->objectsModel->getObject($id);
-
-                $object = new StorageObject(
-                    $objectRow['id'],
-                    $objectRow['name'],
-                    $objectRow['length_cm'],
-                    $objectRow['width_cm'],
-                    $objectRow['height_cm'],
-                    $objectRow['image']
-                );
-
-                for ($i = 0; $i < $quantity; $i++) {
-                    $loading->addItem($object);
-                }
-            }
-
-            // 3. Je calcule le volume
-            $volume = $loading->calculateTotalVolume(1.2);
-
-            // 4. Je récupère les box
-            $boxes = [];
-            foreach ($this->boxesModel->getBoxes() as $row) {
-                $boxes[] = new Box($row['id'], $row['volume_m3'], $row['monthly_price']);
-            }
-
-            // 5. Je demande la box recommandée
-            $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
-
+           
             $customer = $this->customersModel->getCustomerByEmail($email);
 
             if ($customer) {
