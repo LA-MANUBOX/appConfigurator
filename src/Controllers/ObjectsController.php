@@ -5,7 +5,11 @@ namespace manubox\Controllers;
 use manubox\Models\CategoriesModel;
 use manubox\Models\ObjectsModel;
 use manubox\Utils\ViewUtils;
-
+use manubox\Models\BoxesModel;
+use manubox\Utils\Box;
+use manubox\Utils\BoxRecommender;
+use manubox\Utils\Loading;
+use manubox\Utils\StorageObject;
 /**
  * Gère l'affichage de la bibliothèque d'objets.
  */
@@ -13,11 +17,13 @@ class ObjectsController
 {
     private ObjectsModel $objectsModel;
     private CategoriesModel $categoriesModel;
+    private BoxesModel $boxesModel;
 
     public function __construct()
     {
         $this->objectsModel = new ObjectsModel();
         $this->categoriesModel = new CategoriesModel();
+        $this->boxesModel = new BoxesModel();
     }
 
      /**
@@ -33,6 +39,7 @@ class ObjectsController
         }
 
         $cart = [];
+        $loading = new Loading();
         foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
             $row = $this->objectsModel->getObject($id);
 
@@ -41,12 +48,33 @@ class ObjectsController
             }
 
             $cart[] = ['name' => $row['name'], 'quantity' => $quantity];
+
+            $object = new StorageObject($row['id'], $row['name'], $row['length_cm'], $row['width_cm'], $row['height_cm'], $row['image']);
+            
+            for ($i = 0; $i < $quantity; $i++) {
+                $loading->addItem($object);
+            }
+        }
+
+        $volume = $loading->calculateTotalVolume(1.2);
+
+        $boxes = [];
+        foreach ($this->boxesModel->getBoxes() as $row) {
+            $boxes[] = new Box($row['id'], $row['volume_m3'], $row['monthly_price']);
+        }
+
+        $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
+
+        $capacity = 0;
+
+        foreach ($boxRecommended as $box) {
+            $capacity += $box->getVolumeM3();
         }
 
         $title = 'Bibliothèque';
         $heading = "Choisissez vos objets";
 
-        ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory', 'cart'));
+        ViewUtils::renderViews('objects/list', compact('title', 'heading', 'objectsByCategory', 'cart', 'volume', 'capacity'));
     }
 
         public function add(): void
