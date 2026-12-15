@@ -21,5 +21,6 @@ match ($page) {
     'add' => $objectsController->add(),
     'remove' => $objectsController->remove(),
     'quote' => $quotesController->create(),
+    'confirmation' =>$quotesController->show(),
     default => $objectsController->list()
 };
