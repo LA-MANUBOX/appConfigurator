@@ -19,4 +19,8 @@
             <li>Box de <?= htmlspecialchars($box->getVolumeM3()) ?> m³ à <?= htmlspecialchars($box->getMonthlyPrice()) ?>€ par mois</li>
         <?php endforeach; ?>
     </ul>
+
+    <a href="?page=quote">Demander un devis</a>
 <?php endif; ?>
+
+<p><a href="?page=home">Continuer mes achats</a></p>
