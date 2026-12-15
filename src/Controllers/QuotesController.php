@@ -151,9 +151,12 @@ class QuotesController
             foreach ($boxQuantities as $boxId => $quantity) {
                 $this->quoteBoxesModel->addQuoteBox($quoteId, $boxId, $quantity);
             }
-            
-            var_dump($customerId, $quoteId);
-            die;
+
+            unset($_SESSION['loading']);
+            unset($_SESSION['csrf_token']);
+
+            header('Location: ?page=confirmation&id=' . $quoteId);
+            exit;
         }  
     }
 
@@ -165,5 +168,33 @@ class QuotesController
     $heading = 'Demander un devis';
 
     ViewUtils::renderViews('quotes/form', compact('title', 'heading', 'errors', 'old'));
-}
+    }
+
+    public function show()
+    {
+        $quote_id = null;
+
+         if (!empty($_GET['id']) && ctype_digit($_GET['id'])) {
+            $quote_id = filter_input(INPUT_GET, 'id', FILTER_SANITIZE_NUMBER_INT);
+        }
+
+        if (!$quote_id) {
+            die("Vous devez définir un paramètre id valide dans l'url");
+        }
+
+        $quote = $this->quotesModel->getQuote($quote_id);
+
+        if (!$quote) {
+            http_response_code(404);
+            die('devis introuvable.');
+        }
+
+        $items = $this->quoteItemsModel->getQuoteItems($quote_id);
+        $boxes = $this->quoteBoxesModel->getQuoteBoxes($quote_id);
+
+        $title = 'Devis enregistré';
+        $heading = 'Vote demande de devis';
+
+        ViewUtils::renderViews('quotes/confirmation', compact('title', 'heading', 'quote', 'items', 'boxes'));
+    }
 }
