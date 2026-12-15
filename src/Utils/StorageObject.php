@@ -14,7 +14,7 @@ class StorageObject
     private int $heightCm;
     private ?string $image;
 
-    public function __construct(int $id, string $name, int $lengthCm, int $widthCm, int $heightCm, string $image)
+    public function __construct(int $id, string $name, int $lengthCm, int $widthCm, int $heightCm, ?string $image)
     {
         $this->id = $id;
         $this->name = $name;
@@ -47,7 +47,7 @@ class StorageObject
         return $this->heightCm;
     }
 
-    public function getImage(): string
+    public function getImage(): ?string
     {
         return $this->image;
     }

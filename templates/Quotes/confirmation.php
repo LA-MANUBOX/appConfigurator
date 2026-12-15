@@ -1,0 +1,1 @@
+<p>Merci <?= htmlspecialchars($quote['name']) ?>, votre demande est enregistrée.</p>
