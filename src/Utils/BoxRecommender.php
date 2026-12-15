@@ -2,20 +2,20 @@
 namespace manubox\Utils;
 
 /**
- * Recommande la box adaptée à un volume de chargement.
+ * Recommande la ou les box capables de contenir le volume du chargement.
  */
+
 class BoxRecommender
 {
     /**
-     * Recommande la plus petite box pouvant contenir le volume.
-     * Renvoie un tableau vide si aucune box seule ne suffit.
+     * Recommande la plus petite box qui convient, ou deux box si une seule ne suffit pas.
+     * Renvoie un tableau vide si même deux box ne suffisent pas.
      *
      * @param Box[] $boxes
      * @return Box[]
      */
     public function recommend(float $volume, array $boxes): array
     {
-        
         if (empty($boxes)) {
             return [];
         }
@@ -38,7 +38,6 @@ class BoxRecommender
                 return [$largestBox, $box];
             }
         }
-        
         return [];
     }
 }
