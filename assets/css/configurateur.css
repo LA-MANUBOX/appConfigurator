@@ -1,0 +1,136 @@
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, sans-serif; }
+
+/* page */
+.page { display: grid; grid-template-columns: 3fr 1fr; height: 100%; }
+#app { min-width: 0; }
+#app { min-width: 0; position: relative; } /* remplace la ligne #app qui existe déjà */
+#app.depot::after {
+    content: "Déposez ici";
+    position: absolute;
+    inset: 12px;            /* à 12 px des bords de la zone */
+    pointer-events: none;   /* le calque ne doit pas bloquer la souris */
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-end;  /* le texte en bas… */
+    justify-content: center;/* … et centré en largeur */
+    padding-bottom: 28px;
+    border: 3px dashed #001EA6;  /* pointillés Cobalt Blue */
+    border-radius: 10px;         /* le même arrondi que tes cards */
+    font-family: "manifold-extd-cf", sans-serif;
+    font-weight: 700;
+    font-size: 28px;
+    color: #001EA6;
+}
+#app.survol::after {
+  background: rgba(0, 30, 166, 0.08); /* option : un voile Cobalt léger quand la card est au-dessus */
+}
+
+/* panneau */
+#panneau { overflow-y: auto; padding: 20px; background: #d9d9d9; }
+#panneau h1 { font-size: 20px; margin: 0 0 8px; }
+#message { min-height: 2.6em; margin: 0 0 16px; }
+#catalogue { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+
+/* cards */
+#catalogue button {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 10px 10px 12px;
+    background: #fafafa;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.2s ease-out;
+    cursor: pointer;
+    font-family: "manifold-extd-cf", sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: #101746;
+}
+#catalogue button:hover,
+#catalogue button:focus-visible {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+    outline: none;
+}
+#catalogue img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+
+#choix-box { display: flex; gap: 8px; margin: 12px 0 16px; }
+#choix-box button {
+    flex: 1;
+    padding: 8px 0;
+    background: #fafafa;
+    color: #101746;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    font-family: "manifold-extd-cf", sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+}
+#choix-box button[aria-pressed="true"] { background: #101746; color: #fafafa; }
+
+/* la jauge */
+.jauge { height: 10px; background: #fafafa; border-radius: 5px; overflow: hidden; }
+#jauge-remplie { width: 0; height: 100%; background: #101746; transition: width 0.3s ease-out; }
+#jauge-texte { margin: 6px 0 12px; font-size: 13px; }
+
+/* la liste des objets dans la box */
+#panneau h2 { font-size: 15px; margin: 20px 0 8px; }
+#contenu { list-style: none; margin: 0; padding: 0 4px 0 0; font-size: 14px; max-height: 30vh; overflow-y: auto; }
+#contenu li { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
+#contenu li.dehors { color: #b3261e; }  /* en rouge : ne rentre pas dans cette box */
+#contenu button {
+    width: 26px; height: 26px;
+    background: #fafafa; color: #101746;
+    border: none; border-radius: 50%;
+    font-size: 16px; cursor: pointer;
+}
+#vider { margin-top: 8px; padding: 6px 12px; background: none; border: 1px solid #101746; border-radius: 10px; color: #101746; cursor: pointer; }
+
+/* le haut du panneau reste collé en haut quand on fait défiler */
+.panneau-haut {
+    position: sticky;
+    top: -20px;
+    z-index: 1;
+    margin: -20px -20px 0;
+    padding: 20px 20px 4px;
+    background: #d9d9d9;
+}
+
+#app { grid-column: 1; grid-row: 1; }
+#panneau { grid-column: 2; grid-row: 1; transition: transform 0.8s ease-out; }
+.page.intro #app { grid-column: 1 / -1; }             /* pendant l'intro, la 3D prend toute la largeur */
+.page.intro #panneau { transform: translateX(100%); } /* et le panneau attend, caché à droite */
+#ouvrir {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%);
+    padding: 14px 28px;
+    background: #fafafa;
+    color: #101746;
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: box-shadow 0.2s ease-out;
+    font-family: "manifold-extd-cf", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+}
+#ouvrir:hover, #ouvrir:focus-visible { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3); outline: none; }
+
+#voir-box {
+    display: block;
+    margin: 0 0 12px;
+    padding: 10px 0;
+    background: #101746;
+    color: #fafafa;
+    border-radius: 10px;
+    text-align: center;
+    text-decoration: none;
+    font-family: "manifold-extd-cf", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+}
+#voir-box:hover, #voir-box:focus-visible { box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3); outline: none; }

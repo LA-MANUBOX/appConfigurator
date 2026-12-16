@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>La Manubox - Configurateur 3D</title>
+    <link rel="stylesheet" href="assets/css/configurateur.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css" />
+    <!-- Three.js chargé depuis Internet -->
+    <script type="importmap">
+      {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+            "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+        <main class="page intro">
+        <div id="app">
+            <button id="ouvrir">Configurer ma box</button>
+        </div>
+      <aside id="panneau">
+        <div class="panneau-haut">
+            <h1>Votre box <span id="taille-box">9</span> m³</h1>
+
+            <!-- le choix de la box -->
+            <div id="choix-box">
+                <button data-box="9" aria-pressed="true">9 m³</button>
+                <button data-box="15" aria-pressed="false">15 m³</button>
+                <button data-box="20" aria-pressed="false">20 m³</button>
+            </div>
+
+            <!-- la jauge de remplissage -->
+            <div class="jauge"><div id="jauge-remplie"></div></div>
+            <p id="jauge-texte">Espace utilisé : 0 %</p>
+
+            <p id="message">Cliquez ou glissez un objet dans la box.</p>
+            <a id="voir-box" href="index.php?page=box">Voir ma box et le prix</a>
+        </div>
+        <!-- ce qu'il y a dans la box -->
+        <h2>Dans la box</h2>
+        <ul id="contenu"></ul>
+        <button id="vider">Vider la box</button>
+
+        <!-- le catalogue -->
+        <h2>Ajouter un objet</h2>
+        <div id="catalogue"></div>
+      </aside>
+    </main>
+    <script type="module" src="assets/js/configurateur.js"></script>
+  </body>
+</html>
