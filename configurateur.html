@@ -6,6 +6,7 @@
     <title>La Manubox - Configurateur 3D</title>
     <link rel="stylesheet" href="assets/css/configurateur.css" />
     <link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap"/>
     <!-- Three.js chargé depuis Internet -->
     <script type="importmap">
       {
@@ -18,7 +19,7 @@
     </script>
   </head>
   <body>
-        <main class="page intro">
+        <main class="page intro nuit">
         <div id="app">
             <button id="ouvrir">Configurer ma box</button>
         </div>
@@ -40,14 +41,16 @@
             <p id="message">Cliquez ou glissez un objet dans la box.</p>
             <a id="voir-box" href="index.php?page=box">Voir ma box et le prix</a>
         </div>
-        <!-- ce qu'il y a dans la box -->
-        <h2>Dans la box</h2>
-        <ul id="contenu"></ul>
-        <button id="vider">Vider la box</button>
+        <div class="panneau-bas">
+            <!-- ce qu'il y a dans la box -->
+            <h2>Dans la box</h2>
+            <ul id="contenu"></ul>
+            <button id="vider">Vider la box</button>
 
-        <!-- le catalogue -->
-        <h2>Ajouter un objet</h2>
-        <div id="catalogue"></div>
+            <!-- le catalogue -->
+            <h2>Ajouter un objet</h2>
+            <div id="catalogue"></div>
+        </div>
       </aside>
     </main>
     <script type="module" src="assets/js/configurateur.js"></script>
