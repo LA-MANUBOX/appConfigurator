@@ -124,7 +124,7 @@ class QuotesController
             }
         }
 
-        $volume = $loading->calculateTotalVolume(1.2);
+        $volume = $loading->calculateTotalVolume(FILL_COEFFICIENT);
 
         $boxes = [];
         foreach ($this->boxesModel->getBoxes() as $row) {
@@ -134,7 +134,7 @@ class QuotesController
         $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
 
         if (!$boxRecommended) {
-            $errors[] = 'Votre chargement est trop volumineux pour deux box.';
+            $errors[] = 'Votre chargement est trop volumineux pour deux box, contactez-nous.';
         }
 
         if (empty($errors)) {

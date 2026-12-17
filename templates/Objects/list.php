@@ -37,7 +37,7 @@
                 <progress class="cart__progress" value="<?= round($volume, 2) ?>" max="<?= $capacity ?>"></progress>
                 <p class="cart__capacity"><?= round($volume, 2) ?> / <?= $capacity ?> m³ de box</p>
             <?php else: ?>
-                <p class="cart__capacity">Trop volumineux pour deux box.</p>
+                <p class="cart__capacity">Trop volumineux pour deux box: Contactez-nous.</p>
             <?php endif; ?>
             <a class="cart__link" href="?page=box">Voir le chargement</a>
         <?php endif; ?>

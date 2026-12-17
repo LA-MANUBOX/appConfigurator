@@ -56,7 +56,7 @@ class ObjectsController
             }
         }
 
-        $volume = $loading->calculateTotalVolume(1.2);
+        $volume = $loading->calculateTotalVolume(FILL_COEFFICIENT);
 
         $boxes = [];
         foreach ($this->boxesModel->getBoxes() as $row) {
