@@ -11,6 +11,15 @@ button {
   font-family: inherit;
 }
 
+.site-header {
+  display: none;
+}
+
+.site-main {
+  max-width: none;
+  padding: 0;
+}
+
 .page {
   position: relative;
   height: 100vh;

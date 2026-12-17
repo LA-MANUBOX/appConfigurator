@@ -11,7 +11,7 @@
         <p class="site-footer__slogan">Stockez ce qui compte vraiment</p>
     </div>
     <div class="site-footer__columns">
-        <section class="site-footer__column">
+        <section class="site-footer__column" id="contact">
             <h2 class="site-footer__title">Contacts</h2>
             <p><a href="tel:+33837461897">08 37 46 18 97</a></p>
             <p>Instagram / LinkedIn : Manubox</p>
