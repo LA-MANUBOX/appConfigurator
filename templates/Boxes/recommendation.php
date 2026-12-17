@@ -13,7 +13,7 @@
     <?php if ($isEmpty): ?>
         <p class="recommendation__message">Votre chargement est vide.</p>
     <?php elseif (empty($boxRecommended)): ?>
-        <p class="recommendation__message">Votre chargement est trop volumineux pour deux box.</p>
+        <p class="recommendation__message">Votre chargement est trop volumineux pour deux box. Contactez-nous pour une solution sur mesure.</p>
     <?php else: ?>
         <ul class="recommendation__boxes">
             <?php foreach ($boxRecommended as $box): ?>
