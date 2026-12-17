@@ -41,6 +41,12 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.maxPolarAngle = Math.PI / 2.1;
 
+// la molette seule fait défiler la page jusqu'au footer ; pour zoomer : Ctrl + molette (ou pincer sur le pavé tactile)
+// (#app attrape la molette avant le canvas : sans Ctrl, elle n'arrive pas jusqu'aux contrôles de la caméra)
+zone.addEventListener('wheel', (e) => {
+  if (!e.ctrlKey) e.stopPropagation();
+}, { capture: true });
+
 // 4. Les 3 box : l'intérieur en mètres, et où placer la caméra
 const PORTE = 0.9;
 const BOXES = {

@@ -271,6 +271,25 @@ button { font-family: inherit; }
     &.survol::after { background: rgba($cobalt, 0.08); }
 }
 
+// l'aide pour zoomer, en bas à gauche de la 3D (cachée pendant l'intro, et elle laisse passer la souris)
+#aide {
+    position: absolute;
+    left: 25px;
+    bottom: 20px;
+    margin: 0;
+    padding: 6px 12px;
+    background: rgba($sable, 0.6);
+    @include verre(12px);
+    border: 1px solid $bord;
+    border-radius: 999px;
+    font-size: 13px;
+    color: $noir-doux;
+    pointer-events: none;
+    transition: opacity 0.8s ease-out;
+
+    .page.intro & { opacity: 0; }
+}
+
 // le bouton de l'intro
 #ouvrir {
     position: absolute;

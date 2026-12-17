@@ -13,7 +13,7 @@
  *   (la charte commune est dans assets/scss/_variables.scss) : on modifie le SCSS, pas le CSS.
  */
 ?>
-<link rel="stylesheet" href="assets/css/configurateur.css?v=4">
+<link rel="stylesheet" href="assets/css/configurateur.css?v=5">
 <?php /* les polices (Adobe Fonts et Figtree) sont chargées par templates/default.php, pour toutes les pages */ ?>
 <!-- Three.js et GSAP chargés depuis Internet -->
 <script type="importmap">
@@ -29,6 +29,7 @@
     <div id="app">
         <button id="ouvrir">Configurer ma box</button>
     </div>
+    <p id="aide">Ctrl + molette pour zoomer</p>
     <aside id="panneau">
         <div class="panneau-haut">
             <h2 id="titre-box">Votre box <span id="taille-box">9</span> m³</h2>
@@ -59,7 +60,7 @@
         </div>
     </aside>
 </div>
-<script type="module" src="assets/js/configurateur.js?v=2"></script>
+<script type="module" src="assets/js/configurateur.js?v=3"></script>
 <?php /* FIN DE L'AJOUT 3D. En dessous, le code du dev, inchangé. */ ?>
 <div class="Library">
     <?php foreach ($objectsByCategory as $categoryName => $objects): ?>
