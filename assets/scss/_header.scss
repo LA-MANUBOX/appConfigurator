@@ -1,13 +1,19 @@
-// Le header de la maquette : une bande bleu nuit transparente, le logo à gauche et « ManuBox » au centre.
-// Le HTML est dans templates/header.php.
+// Le header de la maquette : une bande bleu nuit transparente, le logo à gauche, « ManuBox » au centre
+// et l'icône du burger à droite. Le HTML est dans templates/header.php.
 @use "variables" as *;
+
+// la hauteur du header : la page 3D s'en sert pour remplir le reste de l'écran (configurateur.scss)
+:root { --hauteur-header: 86px; }
 
 .site-header {
     display: grid;
-    grid-template-columns: 1fr auto 1fr; // la 3e colonne, vide, garde « ManuBox » au centre (place du futur burger)
+    grid-template-columns: 1fr auto 1fr; // deux colonnes égales autour de « ManuBox » : il reste pile au centre
     align-items: center;
-    padding: 20px 28px 19px 27px;
+    box-sizing: border-box;
+    height: var(--hauteur-header);
+    padding: 0 28px 0 27px;
     background: rgba($nuit, 0.25);
+    transition: background-color 0.8s ease-out;
 
     &__logo img { display: block; width: 50px; height: auto; }
 
@@ -19,5 +25,36 @@
         font-size: 32px;
         line-height: 1;
         letter-spacing: -0.1em;
+    }
+
+    // l'icône du burger (le menu sera branché plus tard, avec le WordPress)
+    &__burger {
+        justify-self: end;
+        display: flex;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        color: $blanc;
+        cursor: pointer;
+        transition: opacity 0.2s;
+
+        svg { display: block; width: 39px; height: 39px; }
+
+        &:hover { opacity: 0.7; }
+        &:focus-visible { outline: 2px solid $sable; outline-offset: 4px; }
+    }
+}
+
+// sur téléphone : un header un peu plus fin
+@media (max-width: 700px) {
+    :root { --hauteur-header: 65px; }
+
+    .site-header {
+        padding: 0 20px;
+
+        &__logo img { width: 40px; }
+        &__name { font-size: 26px; }
+        &__burger svg { width: 34px; height: 34px; }
     }
 }

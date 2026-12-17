@@ -9,11 +9,11 @@
              site.css est fabriqué par Sass à partir de assets/scss/site.scss : augmenter le « ?v=… » à chaque modification. */ ?>
     <link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="assets/css/site.css?v=2">
+    <link rel="stylesheet" href="assets/css/site.css?v=5">
     
 </head>
 <body>
-    <?php /* AJOUT (équipe 3D) : le header de la maquette, sur toutes les pages (templates/header.php) ; la page 3D le cache. */ ?>
+    <?php /* AJOUT (équipe 3D) : le header de la maquette, sur toutes les pages (templates/header.php). */ ?>
     <?php require __DIR__ . '/header.php'; ?>
     <main class="site-main">
         <h1 class="site-main__title"><?= htmlspecialchars($heading) ?></h1>

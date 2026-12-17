@@ -9,15 +9,17 @@
 body { margin: 0; font-family: $police-texte; color: $noir-doux; }
 button { font-family: inherit; }
 
-// sur la page 3D : pas de header (la 3D prend tout l'écran) et pas de marges autour du contenu (voir _pages.scss)
-.site-header { display: none; }
+// sur la page 3D : pas de marges autour du contenu (voir _pages.scss)
 .site-main { max-width: none; padding: 0; }
 
-// la page 3D prend tout l'écran ; le footer du site vient en dessous, quand on fait défiler la page
+// le header s'assombrit pendant l'intro, comme la scène
+body:has(.page.nuit) .site-header { background-color: #191b2a; }
+
+// la page 3D prend le reste de l'écran sous le header ; le footer du site vient en dessous, quand on fait défiler la page
 // (overflow: clip cache le panneau qui attend à droite pendant l'intro, sans créer de barre de défilement)
 .page {
     position: relative;
-    height: 100vh;
+    height: calc(100vh - var(--hauteur-header, 0px));
     overflow: hidden;
     overflow: clip;
     background: $fond;

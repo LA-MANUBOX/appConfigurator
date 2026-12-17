@@ -11,18 +11,18 @@ button {
   font-family: inherit;
 }
 
-.site-header {
-  display: none;
-}
-
 .site-main {
   max-width: none;
   padding: 0;
 }
 
+body:has(.page.nuit) .site-header {
+  background-color: #191b2a;
+}
+
 .page {
   position: relative;
-  height: 100vh;
+  height: calc(100vh - var(--hauteur-header, 0px));
   overflow: hidden;
   overflow: clip;
   background: radial-gradient(104% 104% at 37% 50%, #EBE6E2 0%, #93919F 42%, #383B56 100%);

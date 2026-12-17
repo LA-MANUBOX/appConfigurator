@@ -422,4 +422,13 @@
     .recommendation__volume { font-size: 22px; strong { font-size: 30px; } }
     .recommendation__image { width: 200px; height: 200px; }
     .form__body { grid-template-columns: 1fr; }
+
+    // la card du devis : image et texte plus petits, pour que « Box de 20 m³ » tienne sur une ligne
+    .form-section__carte-haut { gap: 14px; }
+    .form-section__image { width: 72px; height: 72px; }
+    .form-section__box { font-size: 24px; white-space: nowrap; }
+}
+
+@media (max-width: 360px) {
+    .form-section__box { font-size: 20px; }
 }

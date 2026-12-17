@@ -13,7 +13,7 @@
  *   (la charte commune est dans assets/scss/_variables.scss) : on modifie le SCSS, pas le CSS.
  */
 ?>
-<link rel="stylesheet" href="assets/css/configurateur.css?v=6">
+<link rel="stylesheet" href="assets/css/configurateur.css?v=7">
 <?php /* les polices (Adobe Fonts et Figtree) sont chargées par templates/default.php, pour toutes les pages */ ?>
 <!-- Three.js et GSAP chargés depuis Internet -->
 <script type="importmap">
