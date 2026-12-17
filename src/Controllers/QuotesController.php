@@ -134,7 +134,7 @@ class QuotesController
         $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
 
         if (!$boxRecommended) {
-            $errors[] = 'Votre chargement est trop volumineux pour deux box.';
+            $errors[] = 'Votre chargement est trop volumineux pour deux box, contactez-nous.';
         }
 
         if (empty($errors)) {
