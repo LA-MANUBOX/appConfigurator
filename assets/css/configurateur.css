@@ -1,20 +1,22 @@
 @charset "UTF-8";
 /* Fichier généré par Sass à partir de assets/scss/configurateur.scss : ne pas le modifier ici.
    Modifier le SCSS, puis lancer « npm run sass » (ou « npm run sass:watch » pendant qu'on travaille). */
-html, body {
-  margin: 0;
-  height: 100%;
-  overflow: hidden;
-  font-family: "Figtree", system-ui, sans-serif;
-}
-
 body {
-  background: radial-gradient(104% 104% at 37% 50%, #EBE6E2 0%, #93919F 42%, #383B56 100%);
+  margin: 0;
+  font-family: "Figtree", system-ui, sans-serif;
   color: #262626;
 }
 
 button {
   font-family: inherit;
+}
+
+.page {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  overflow: clip;
+  background: radial-gradient(104% 104% at 37% 50%, #EBE6E2 0%, #93919F 42%, #383B56 100%);
 }
 
 .site-main__title {
@@ -32,7 +34,7 @@ button {
 
 .page::before {
   content: "";
-  position: fixed;
+  position: absolute;
   inset: 0;
   background: radial-gradient(104% 104% at 50% 50%, #3C3C40 0%, #262626 42%, #16182B 100%);
   opacity: 0;
@@ -44,12 +46,12 @@ button {
 }
 
 #app {
-  position: fixed;
+  position: absolute;
   inset: 0;
 }
 
 #panneau {
-  position: fixed;
+  position: absolute;
   top: 25px;
   right: 50px;
   bottom: 25px;

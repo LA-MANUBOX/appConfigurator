@@ -6,9 +6,18 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-html, body { margin: 0; height: 100%; overflow: hidden; font-family: $police-texte; }
-body { background: $fond; color: $noir-doux; }
+body { margin: 0; font-family: $police-texte; color: $noir-doux; }
 button { font-family: inherit; }
+
+// la page 3D prend tout l'écran ; le footer du site vient en dessous, quand on fait défiler la page
+// (overflow: clip cache le panneau qui attend à droite pendant l'intro, sans créer de barre de défilement)
+.page {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    overflow: clip;
+    background: $fond;
+}
 
 // la page du dev (list.php) : son titre reste lu par les lecteurs d'écran, sa liste et son panier restent dans la page pour le script 3D, mais ne s'affichent pas
 .site-main__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -18,7 +27,7 @@ button { font-family: inherit; }
 .page {
     &::before {
         content: "";
-        position: fixed;
+        position: absolute;
         inset: 0;
         background: $fond-intro;
         opacity: 0;
@@ -28,12 +37,12 @@ button { font-family: inherit; }
     &.nuit::before { opacity: 1; }
 }
 
-// la 3D prend tout l'écran
-#app { position: fixed; inset: 0; }
+// la 3D remplit la page 3D
+#app { position: absolute; inset: 0; }
 
 // le panneau en verre, qui flotte à droite
 #panneau {
-    position: fixed;
+    position: absolute;
     top: 25px;
     right: 50px;
     bottom: 25px;

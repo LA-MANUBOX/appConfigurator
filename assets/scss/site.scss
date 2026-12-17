@@ -1,0 +1,15 @@
+/* Fichier généré par Sass à partir de assets/scss/site.scss : ne pas le modifier ici.
+   Modifier le SCSS, puis lancer « npm run sass » (ou « npm run sass:watch » pendant qu'on travaille). */
+
+// Les styles communs à toutes les pages du configurateur (chargés par templates/default.php).
+// La page 3D ajoute les siens avec configurateur.css.
+@use "footer";
+
+// la page prend au moins toute la hauteur de l'écran : le footer reste en bas, même quand la page est courte
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.site-main { flex: 1; }

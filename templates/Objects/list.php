@@ -13,9 +13,8 @@
  *   (la charte commune est dans assets/scss/_variables.scss) : on modifie le SCSS, pas le CSS.
  */
 ?>
-<link rel="stylesheet" href="assets/css/configurateur.css?v=3">
-<link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/css/configurateur.css?v=4">
+<?php /* les polices (Adobe Fonts et Figtree) sont chargées par templates/default.php, pour toutes les pages */ ?>
 <!-- Three.js et GSAP chargés depuis Internet -->
 <script type="importmap">
     {
