@@ -32,4 +32,5 @@
         
         <button class="form__submit" type="submit">Envoyer ma demande</button>
     </form>
+     <p><a class="recommendation__goback" href="?page=box">Revenir au chargement</a></p>
 </section>
