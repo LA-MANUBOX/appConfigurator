@@ -3,20 +3,18 @@
  * AJOUT (équipe 3D) : le header de la maquette Figma (logo, « ManuBox », menu burger) et le menu qu'ouvre le burger,
  * refait d'après celui du site WordPress.
  * Il est appelé au début de templates/default.php, sur toutes les pages (la page 3D comprise).
- * Les adresses du menu sont dans config/config.php ; un lien sans adresse n'est pas affiché.
+ * Les adresses du menu sont dans config/config.php. Un lien sans adresse s'affiche quand même mais ne mène nulle part,
+ * en attendant les adresses du WordPress ; un réseau sans adresse n'est pas affiché.
  * Style : assets/scss/_header.scss et _menu.scss (compilés dans assets/css/site.css). Ouverture : assets/js/menu.js.
  */
 
-// les liens du menu : [texte, adresse, page actuelle ?]
-$menuLiens = [];
-if (WORDPRESS_URL !== '') {
-    $menuLiens[] = ['Accueil', WORDPRESS_URL, false];
-}
-$menuLiens[] = ['Configurateur', '?page=home', true];
-$menuLiens[] = ['Contact', MENU_CONTACT_URL !== '' ? MENU_CONTACT_URL : '#contact', false];
-if (MENU_CONFIDENTIALITE_URL !== '') {
-    $menuLiens[] = ['Politique de confidentialité', MENU_CONFIDENTIALITE_URL, false];
-}
+// les liens du menu : [texte, adresse (vide = pas encore d'adresse), page actuelle ?]
+$menuLiens = [
+    ['Accueil', WORDPRESS_URL, false],
+    ['Configurateur', '?page=home', true],
+    ['Contact', MENU_CONTACT_URL !== '' ? MENU_CONTACT_URL : '#contact', false],
+    ['Politique de confidentialité', MENU_CONFIDENTIALITE_URL, false],
+];
 
 // les icônes des réseaux (cercle noir, dessin blanc)
 $menuIcones = [
@@ -53,7 +51,12 @@ $menuIcones = [
 
         <ul class="menu__liens">
             <?php foreach ($menuLiens as [$texte, $adresse, $actuel]): ?>
-                <li><a href="<?= htmlspecialchars($adresse) ?>"<?= $actuel ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($texte) ?></a></li>
+                <?php if ($adresse !== ''): ?>
+                    <li><a href="<?= htmlspecialchars($adresse) ?>"<?= $actuel ? ' aria-current="page"' : '' ?>><?= htmlspecialchars($texte) ?></a></li>
+                <?php else: ?>
+                    <?php /* pas encore d'adresse : un lien sans « href », qui s'affiche mais ne mène nulle part */ ?>
+                    <li><a><?= htmlspecialchars($texte) ?></a></li>
+                <?php endif; ?>
             <?php endforeach; ?>
         </ul>
 

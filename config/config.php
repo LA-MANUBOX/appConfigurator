@@ -9,7 +9,7 @@ define("FILL_COEFFICIENT", 1.2);
 define("WORDPRESS_URL", "");
 
 // AJOUT (équipe 3D) : les adresses du menu burger, le même menu que sur le WordPress.
-// Un lien sans adresse n'est pas affiché. « Contact » renvoie au footer tant que la page du WordPress n'est pas remplie.
+// Un lien sans adresse s'affiche mais ne mène nulle part ; un réseau sans adresse est caché. « Contact » renvoie au footer tant que la page du WordPress n'est pas remplie.
 define("MENU_CONTACT_URL", "");
 define("MENU_CONFIDENTIALITE_URL", "");
 define("MENU_RESEAUX", [
