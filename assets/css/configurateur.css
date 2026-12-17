@@ -16,6 +16,14 @@ button {
   padding: 0;
 }
 
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
 body:has(.page.nuit) .site-header {
   background-color: #191b2a;
 }

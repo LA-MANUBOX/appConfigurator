@@ -12,6 +12,11 @@ button { font-family: inherit; }
 // sur la page 3D : pas de marges autour du contenu (voir _pages.scss)
 .site-main { max-width: none; padding: 0; }
 
+// sur la page 3D : pas de barre de défilement à droite (demande du dev) ;
+// on descend toujours jusqu'au footer avec la molette, le pavé tactile ou le clavier
+html { scrollbar-width: none; }
+html::-webkit-scrollbar { display: none; }
+
 // le header s'assombrit pendant l'intro, comme la scène
 body:has(.page.nuit) .site-header { background-color: #191b2a; }
 
