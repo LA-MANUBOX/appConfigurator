@@ -62,7 +62,7 @@ class BoxesController
             }
         }
 
-        $volume = $loading->calculateTotalVolume(1.2);
+        $volume = $loading->calculateTotalVolume(FILL_COEFFICIENT);
         $items = $loading->getItems();
         $isEmpty = empty($items);
 
