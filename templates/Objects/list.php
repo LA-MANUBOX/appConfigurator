@@ -7,11 +7,13 @@
  *   et l'id de chaque objet ;
  * - les ajouts et les retraits faits dans la 3D passent toujours par ?page=add et ?page=remove ;
  * - le bouton « Voir ma box et le prix » mène à ?page=box, comme le lien « Voir le chargement » ;
- * - le « ?v=2 » après le CSS et le JS oblige le navigateur à reprendre la dernière version
- *   au lieu de celle gardée en mémoire : à augmenter à chaque modification de ces fichiers.
+ * - le « ?v=… » après le CSS et le JS oblige le navigateur à reprendre la dernière version
+ *   au lieu de celle gardée en mémoire : à augmenter à chaque modification de ces fichiers ;
+ * - configurateur.css est fabriqué par Sass à partir de assets/scss/configurateur.scss
+ *   (la charte commune est dans assets/scss/_variables.scss) : on modifie le SCSS, pas le CSS.
  */
 ?>
-<link rel="stylesheet" href="assets/css/configurateur.css?v=2">
+<link rel="stylesheet" href="assets/css/configurateur.css?v=3">
 <link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
 <!-- Three.js et GSAP chargés depuis Internet -->

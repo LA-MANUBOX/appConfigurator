@@ -1,266 +1,323 @@
-/* les couleurs et les polices de la maquette Figma */
-:root {
-    --sable: #EBE6E2;
-    --sable-fonce: #D5D0CC;
-    --noir-doux: #262626;
-    --nuit: #101746;
-    --cobalt: #001EA6;
-    --fond: radial-gradient(104% 104% at 37% 50%, #EBE6E2 0%, #93919F 42%, #383B56 100%);
-    --fond-intro: radial-gradient(104% 104% at 50% 50%, #3C3C40 0%, #262626 42%, #16182B 100%);
-    --verre: rgba(235, 230, 226, 0.15);
-    --verre-leger: rgba(235, 230, 226, 0.1);
-    --bord: rgba(235, 230, 226, 0.2);
-    --rouge: #7d0a0a;
-    --police-titre: "aktiv-grotesk-extended", sans-serif;
-    --police-texte: "Figtree", system-ui, sans-serif;
+@charset "UTF-8";
+/* Fichier généré par Sass à partir de assets/scss/configurateur.scss : ne pas le modifier ici.
+   Modifier le SCSS, puis lancer « npm run sass » (ou « npm run sass:watch » pendant qu'on travaille). */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Figtree", system-ui, sans-serif;
 }
 
-html, body { margin: 0; height: 100%; overflow: hidden; font-family: var(--police-texte); }
-body { background: var(--fond); color: var(--noir-doux); }
-button { font-family: inherit; }
+body {
+  background: radial-gradient(104% 104% at 37% 50%, #EBE6E2 0%, #93919F 42%, #383B56 100%);
+  color: #262626;
+}
 
-/* la page du dev (list.php) : son titre reste lu par les lecteurs d'écran, sa liste et son panier restent dans la page pour le script 3D, mais ne s'affichent pas */
-.site-main__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.Library { display: none; }
+button {
+  font-family: inherit;
+}
 
-/* la pénombre de l'intro : le même dégradé que le fond, en gris sombre avec une touche de bleu ; il s'efface quand le jour se lève */
+.site-main__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.Library {
+  display: none;
+}
+
 .page::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background: var(--fond-intro);
-    opacity: 0;
-    transition: opacity 0.8s ease-out;
-    pointer-events: none;
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(104% 104% at 50% 50%, #3C3C40 0%, #262626 42%, #16182B 100%);
+  opacity: 0;
+  transition: opacity 0.8s ease-out;
+  pointer-events: none;
 }
-.page.nuit::before { opacity: 1; }
+.page.nuit::before {
+  opacity: 1;
+}
 
-/* la 3D prend tout l'écran */
-#app { position: fixed; inset: 0; }
+#app {
+  position: fixed;
+  inset: 0;
+}
 
-/* le panneau en verre, qui flotte à droite */
 #panneau {
-    position: fixed;
-    top: 25px;
-    right: 50px;
-    bottom: 25px;
-    width: 360px;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    background: var(--verre);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--bord);
-    border-radius: 25px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
-    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: fixed;
+  top: 25px;
+  right: 50px;
+  bottom: 25px;
+  width: 360px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: rgba(235, 230, 226, 0.15);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(235, 230, 226, 0.2);
+  border-radius: 25px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.page.intro #panneau { transform: translateX(calc(100% + 70px)); }
-
-/* le haut du panneau, plus clair, ne bouge pas */
-.panneau-haut {
-    flex: none;
-    position: relative;
-    z-index: 1;
-    padding: 20px;
-    background: linear-gradient(167deg, rgba(255, 255, 255, 0.55) 8%, rgba(235, 230, 226, 0.55) 79%);
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+.page.intro #panneau {
+  transform: translateX(calc(100% + 70px));
 }
-
-/* le bas du panneau défile (la liste et le catalogue), sans barre visible */
-.panneau-bas {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    margin-top: 27px;
-    padding: 0 20px 20px;
-    scrollbar-width: none;
-}
-.panneau-bas::-webkit-scrollbar { display: none; }
-
 #panneau #titre-box {
-    margin: 0 0 17px;
-    font-family: var(--police-titre);
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 30px;
+  margin: 0 0 17px;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 30px;
 }
 #panneau h2 {
-    margin: 0 0 10px;
-    font-family: var(--police-titre);
-    font-weight: 400;
-    font-size: 14px;
+  margin: 0 0 10px;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
 }
 
-/* le choix de la box */
-#choix-box { display: flex; gap: 10px; margin: 0 0 17px; }
+.panneau-haut {
+  flex: none;
+  position: relative;
+  z-index: 1;
+  padding: 20px;
+  background: linear-gradient(167deg, rgba(255, 255, 255, 0.55) 8%, rgba(235, 230, 226, 0.55) 79%);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.panneau-bas {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  margin-top: 27px;
+  padding: 0 20px 20px;
+  scrollbar-width: none;
+}
+.panneau-bas::-webkit-scrollbar {
+  display: none;
+}
+
+#choix-box {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 17px;
+}
 #choix-box button {
-    flex: 1;
-    height: 40px;
-    background: var(--verre-leger);
-    color: var(--noir-doux);
-    border: 1px solid var(--bord);
-    border-radius: 12px;
-    font-family: var(--police-titre);
-    font-size: 13px;
-    cursor: pointer;
-    transition: background 0.2s, box-shadow 0.2s;
+  flex: 1;
+  height: 40px;
+  background: rgba(235, 230, 226, 0.1);
+  color: #262626;
+  border: 1px solid rgba(235, 230, 226, 0.2);
+  border-radius: 12px;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
 }
-#choix-box button:hover { background: rgba(235, 230, 226, 0.4); }
-#choix-box button[aria-pressed="true"] {
-    background: var(--sable);
-    border-color: var(--sable);
-    box-shadow: 0 0 12.5px rgba(235, 230, 226, 0.6);
+#choix-box button:hover {
+  background: rgba(235, 230, 226, 0.4);
+}
+#choix-box button[aria-pressed=true] {
+  background: #EBE6E2;
+  border-color: #EBE6E2;
+  box-shadow: 0 0 12.5px rgba(235, 230, 226, 0.6);
 }
 
-/* la jauge de remplissage */
-.jauge { height: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 10px; overflow: hidden; }
-#jauge-remplie { width: 0; height: 100%; border-radius: 10px; background: var(--sable); }
-#jauge-texte { margin: 5px 0 0; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums; }
+.jauge {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#jauge-remplie {
+  width: 0;
+  height: 100%;
+  border-radius: 10px;
+  background: #EBE6E2;
+}
+
+#jauge-texte {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
 
 #message {
-    box-sizing: border-box;
-    min-height: 50px;
-    margin: 17px 0;
-    padding-top: 15px;
-    font-size: 13px;
+  box-sizing: border-box;
+  min-height: 50px;
+  margin: 17px 0;
+  padding-top: 15px;
+  font-size: 13px;
 }
 
-/* le lien vers la page du dev (box recommandée, prix, devis) */
 #voir-box {
-    display: block;
-    height: 45px;
-    line-height: 45px;
-    background: linear-gradient(98deg, var(--sable) 0%, var(--sable-fonce) 100%);
-    color: var(--noir-doux);
-    border-radius: 12px;
-    text-align: center;
-    text-decoration: none;
-    font-family: var(--police-titre);
-    font-size: 14px;
-    box-shadow: 0 0 12.5px rgba(235, 230, 226, 0.4);
-    transition: box-shadow 0.2s, transform 0.2s;
+  display: block;
+  height: 45px;
+  line-height: 45px;
+  background: linear-gradient(98deg, #EBE6E2 0%, #D5D0CC 100%);
+  color: #262626;
+  border-radius: 12px;
+  text-align: center;
+  text-decoration: none;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 14px;
+  box-shadow: 0 0 12.5px rgba(235, 230, 226, 0.4);
+  transition: box-shadow 0.2s, transform 0.2s;
 }
 #voir-box:hover, #voir-box:focus-visible {
-    box-shadow: 0 0 20px rgba(235, 230, 226, 0.8);
-    transform: translateY(-1px);
-    outline: none;
+  box-shadow: 0 0 20px rgba(235, 230, 226, 0.8);
+  transform: translateY(-1px);
+  outline: none;
 }
 
-/* la liste des objets dans la box */
-#contenu { list-style: none; margin: 0; padding: 0 4px 0 0; font-size: 14px; max-height: 30vh; overflow-y: auto; }
-#contenu li { display: flex; justify-content: space-between; align-items: center; min-height: 35px; }
-#contenu li.dehors { color: var(--rouge); font-weight: 600; }
+#contenu {
+  list-style: none;
+  margin: 0;
+  padding: 0 4px 0 0;
+  font-size: 14px;
+  max-height: 30vh;
+  overflow-y: auto;
+}
+#contenu li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 35px;
+}
+#contenu li.dehors {
+  color: #7d0a0a;
+  font-weight: 600;
+}
 #contenu button {
-    width: 25px; height: 25px;
-    padding: 0;
-    background: rgba(235, 230, 226, 0.5);
-    color: var(--noir-doux);
-    border: 1px solid var(--bord);
-    border-radius: 50%;
-    font-size: 14px;
-    line-height: 1;
-    cursor: pointer;
-}
-#vider {
-    width: 120px;
-    height: 30px;
-    margin: 10px 0;
-    background: var(--verre-leger);
-    border: 1px solid var(--bord);
-    border-radius: 10px;
-    color: var(--noir-doux);
-    font-size: 13px;
-    cursor: pointer;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  background: rgba(235, 230, 226, 0.5);
+  color: #262626;
+  border: 1px solid rgba(235, 230, 226, 0.2);
+  border-radius: 50%;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
 }
 
-/* les cards du catalogue : blanches pour mettre les objets en valeur ; au survol, elles s'ouvrent un peu et s'inclinent vers la souris */
-#catalogue { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+#vider {
+  width: 120px;
+  height: 30px;
+  margin: 10px 0;
+  background: rgba(235, 230, 226, 0.1);
+  border: 1px solid rgba(235, 230, 226, 0.2);
+  border-radius: 10px;
+  color: #262626;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
 #catalogue button {
-    --rx: 0deg;
-    --ry: 0deg;
-    --zoom: 1;
-    position: relative;
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    padding: 20px 10px;
-    background: #fafafa;
-    border: 1px solid #adadad;
-    border-radius: 15px;
-    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
-    transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--zoom));
-    transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s;
-    cursor: grab;
-    font-family: var(--police-titre);
-    font-size: 13px;
-    color: var(--nuit);
+  --rx: 0deg;
+  --ry: 0deg;
+  --zoom: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 10px;
+  background: #fafafa;
+  border: 1px solid #adadad;
+  border-radius: 15px;
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.25);
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--zoom));
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s;
+  cursor: grab;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 13px;
+  color: #101746;
 }
 #catalogue img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: contain;
-    transition: transform 0.25s ease-out;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform 0.25s ease-out;
 }
 #catalogue button:hover,
 #catalogue button:focus-visible {
-    --zoom: 1.05;
-    z-index: 1;
-    border-color: #8f8b84;
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-    outline: none;
+  --zoom: 1.05;
+  z-index: 1;
+  border-color: #8f8b84;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  outline: none;
 }
 #catalogue button:hover img,
-#catalogue button:focus-visible img { transform: scale(1.1); }
-
-/* la zone de dépôt (glisser-déposer) : à gauche du panneau */
-#app.depot::after {
-    content: "Déposez ici";
-    position: absolute;
-    inset: 25px 430px 25px 25px;
-    pointer-events: none;
-    box-sizing: border-box;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 28px;
-    border: 3px dashed var(--cobalt);
-    border-radius: 25px;
-    font-family: var(--police-titre);
-    font-size: 28px;
-    color: var(--noir-doux);
+#catalogue button:focus-visible img {
+  transform: scale(1.1);
 }
-#app.survol::after { background: rgba(0, 30, 166, 0.08); }
 
-/* le bouton de l'intro */
+#app.depot::after {
+  content: "Déposez ici";
+  position: absolute;
+  inset: 25px 430px 25px 25px;
+  pointer-events: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 28px;
+  border: 3px dashed #001EA6;
+  border-radius: 25px;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 28px;
+  color: #262626;
+}
+#app.survol::after {
+  background: rgba(0, 30, 166, 0.08);
+}
+
 #ouvrir {
-    position: absolute;
-    z-index: 1;
-    left: 50%;
-    bottom: 48px;
-    transform: translateX(-50%);
-    padding: 16px 32px;
-    background: rgba(235, 230, 226, 0.15);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--sable);
-    border: 1px solid rgba(235, 230, 226, 0.35);
-    border-radius: 999px;
-    box-shadow: 0 0 30px rgba(235, 230, 226, 0.25);
-    transition: box-shadow 0.2s ease-out, background 0.2s;
-    font-family: var(--police-titre);
-    font-size: 16px;
-    cursor: pointer;
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 48px;
+  transform: translateX(-50%);
+  padding: 16px 32px;
+  background: rgba(235, 230, 226, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #EBE6E2;
+  border: 1px solid rgba(235, 230, 226, 0.35);
+  border-radius: 999px;
+  box-shadow: 0 0 30px rgba(235, 230, 226, 0.25);
+  transition: box-shadow 0.2s ease-out, background 0.2s;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 16px;
+  cursor: pointer;
 }
 #ouvrir:hover, #ouvrir:focus-visible {
-    background: rgba(235, 230, 226, 0.25);
-    box-shadow: 0 0 40px rgba(235, 230, 226, 0.5);
-    outline: none;
+  background: rgba(235, 230, 226, 0.25);
+  box-shadow: 0 0 40px rgba(235, 230, 226, 0.5);
+  outline: none;
 }
 
-/* moins d'animations si l'ordinateur le demande */
 @media (prefers-reduced-motion: reduce) {
-    #catalogue button, #catalogue img { transform: none !important; }
-    #panneau { transition: none; }
+  #catalogue button, #catalogue img {
+    transform: none !important;
+  }
+  #panneau {
+    transition: none;
+  }
 }

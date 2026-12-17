@@ -1,0 +1,295 @@
+/* Fichier généré par Sass à partir de assets/scss/configurateur.scss : ne pas le modifier ici.
+   Modifier le SCSS, puis lancer « npm run sass » (ou « npm run sass:watch » pendant qu'on travaille). */
+
+// La page 3D (list.php) : la scène, le panneau en verre et le catalogue.
+// Les couleurs et les polices viennent de la charte commune (_variables.scss).
+@use "variables" as *;
+@use "mixins" as *;
+
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: $police-texte; }
+body { background: $fond; color: $noir-doux; }
+button { font-family: inherit; }
+
+// la page du dev (list.php) : son titre reste lu par les lecteurs d'écran, sa liste et son panier restent dans la page pour le script 3D, mais ne s'affichent pas
+.site-main__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.Library { display: none; }
+
+// la pénombre de l'intro : le même dégradé que le fond, en gris sombre avec une touche de bleu ; il s'efface quand le jour se lève
+.page {
+    &::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: $fond-intro;
+        opacity: 0;
+        transition: opacity 0.8s ease-out;
+        pointer-events: none;
+    }
+    &.nuit::before { opacity: 1; }
+}
+
+// la 3D prend tout l'écran
+#app { position: fixed; inset: 0; }
+
+// le panneau en verre, qui flotte à droite
+#panneau {
+    position: fixed;
+    top: 25px;
+    right: 50px;
+    bottom: 25px;
+    width: 360px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: $verre;
+    @include verre(20px);
+    border: 1px solid $bord;
+    border-radius: $arrondi-grand;
+    box-shadow: 0 20px 60px rgba($noir, 0.25);
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    // pendant l'intro, le panneau attend hors de l'écran
+    .page.intro & { transform: translateX(calc(100% + 70px)); }
+
+    #titre-box {
+        margin: 0 0 17px;
+        font-family: $police-titre;
+        font-weight: 400;
+        font-size: 22px;
+        line-height: 30px;
+    }
+    h2 {
+        margin: 0 0 10px;
+        font-family: $police-titre;
+        font-weight: 400;
+        font-size: 14px;
+    }
+}
+
+// le haut du panneau, plus clair, ne bouge pas
+.panneau-haut {
+    flex: none;
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    background: linear-gradient(167deg, rgba($blanc, 0.55) 8%, rgba($sable, 0.55) 79%);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 4px 14px rgba($noir, 0.25);
+}
+
+// le bas du panneau défile (la liste et le catalogue), sans barre visible
+.panneau-bas {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 27px;
+    padding: 0 20px 20px;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar { display: none; }
+}
+
+// le choix de la box
+#choix-box {
+    display: flex;
+    gap: 10px;
+    margin: 0 0 17px;
+
+    button {
+        flex: 1;
+        height: 40px;
+        background: $verre-leger;
+        color: $noir-doux;
+        border: 1px solid $bord;
+        border-radius: $arrondi-bouton;
+        font-family: $police-titre;
+        font-size: 13px;
+        cursor: pointer;
+        transition: background 0.2s, box-shadow 0.2s;
+
+        &:hover { background: rgba($sable, 0.4); }
+        &[aria-pressed="true"] {
+            background: $sable;
+            border-color: $sable;
+            @include lueur(12.5px, 0.6);
+        }
+    }
+}
+
+// la jauge de remplissage
+.jauge { height: 10px; background: rgba($blanc, 0.2); border-radius: 10px; overflow: hidden; }
+#jauge-remplie { width: 0; height: 100%; border-radius: 10px; background: $sable; }
+#jauge-texte { margin: 5px 0 0; font-size: 13px; line-height: 22px; font-variant-numeric: tabular-nums; }
+
+#message {
+    box-sizing: border-box;
+    min-height: 50px;
+    margin: 17px 0;
+    padding-top: 15px;
+    font-size: 13px;
+}
+
+// le lien vers la page du dev (box recommandée, prix, devis)
+#voir-box {
+    display: block;
+    height: 45px;
+    line-height: 45px;
+    background: linear-gradient(98deg, $sable 0%, $sable-fonce 100%);
+    color: $noir-doux;
+    border-radius: $arrondi-bouton;
+    text-align: center;
+    text-decoration: none;
+    font-family: $police-titre;
+    font-size: 14px;
+    @include lueur(12.5px, 0.4);
+    transition: box-shadow 0.2s, transform 0.2s;
+
+    &:hover, &:focus-visible {
+        @include lueur(20px, 0.8);
+        transform: translateY(-1px);
+        outline: none;
+    }
+}
+
+// la liste des objets dans la box
+#contenu {
+    list-style: none;
+    margin: 0;
+    padding: 0 4px 0 0;
+    font-size: 14px;
+    max-height: 30vh;
+    overflow-y: auto;
+
+    li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 35px;
+
+        // un objet qui ne rentre pas dans la box
+        &.dehors { color: $rouge; font-weight: 600; }
+    }
+    button {
+        width: 25px;
+        height: 25px;
+        padding: 0;
+        background: rgba($sable, 0.5);
+        color: $noir-doux;
+        border: 1px solid $bord;
+        border-radius: 50%;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+    }
+}
+#vider {
+    width: 120px;
+    height: 30px;
+    margin: 10px 0;
+    background: $verre-leger;
+    border: 1px solid $bord;
+    border-radius: 10px;
+    color: $noir-doux;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+// les cards du catalogue : blanches pour mettre les objets en valeur ; au survol, elles s'ouvrent un peu et s'inclinent vers la souris
+// (--rx, --ry et --zoom restent des variables CSS : le JS les change pendant que la souris bouge)
+#catalogue {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+
+    button {
+        --rx: 0deg;
+        --ry: 0deg;
+        --zoom: 1;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 20px 10px;
+        background: $carte;
+        border: 1px solid $carte-bord;
+        border-radius: 15px;
+        box-shadow: 2px 2px 2px rgba($noir, 0.25);
+        transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--zoom));
+        transition: transform 0.25s ease-out, box-shadow 0.25s ease-out, border-color 0.25s;
+        cursor: grab;
+        font-family: $police-titre;
+        font-size: 13px;
+        color: $nuit;
+    }
+    img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: contain;
+        transition: transform 0.25s ease-out;
+    }
+    button:hover,
+    button:focus-visible {
+        --zoom: 1.05;
+        z-index: 1;
+        border-color: $carte-bord-survol;
+        box-shadow: 0 12px 24px rgba($noir, 0.25);
+        outline: none;
+
+        img { transform: scale(1.1); }
+    }
+}
+
+// la zone de dépôt (glisser-déposer) : à gauche du panneau
+#app {
+    &.depot::after {
+        content: "Déposez ici";
+        position: absolute;
+        inset: 25px 430px 25px 25px;
+        pointer-events: none;
+        box-sizing: border-box;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding-bottom: 28px;
+        border: 3px dashed $cobalt;
+        border-radius: $arrondi-grand;
+        font-family: $police-titre;
+        font-size: 28px;
+        color: $noir-doux;
+    }
+    &.survol::after { background: rgba($cobalt, 0.08); }
+}
+
+// le bouton de l'intro
+#ouvrir {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    bottom: 48px;
+    transform: translateX(-50%);
+    padding: 16px 32px;
+    background: $verre;
+    @include verre(12px);
+    color: $sable;
+    border: 1px solid rgba($sable, 0.35);
+    border-radius: 999px;
+    @include lueur(30px, 0.25);
+    transition: box-shadow 0.2s ease-out, background 0.2s;
+    font-family: $police-titre;
+    font-size: 16px;
+    cursor: pointer;
+
+    &:hover, &:focus-visible {
+        background: rgba($sable, 0.25);
+        @include lueur(40px, 0.5);
+        outline: none;
+    }
+}
+
+// moins d'animations si l'ordinateur le demande
+@media (prefers-reduced-motion: reduce) {
+    #catalogue button, #catalogue img { transform: none !important; }
+    #panneau { transition: none; }
+}

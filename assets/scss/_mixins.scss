@@ -1,0 +1,13 @@
+// Les mixins : des groupes de règles réutilisables, appelés avec @include.
+@use "variables" as *;
+
+// l'effet verre dépoli : flouter ce qu'il y a derrière (la ligne -webkit- sert à Safari)
+@mixin verre($flou: 20px) {
+    backdrop-filter: blur($flou);
+    -webkit-backdrop-filter: blur($flou);
+}
+
+// la lueur sable autour d'un bouton
+@mixin lueur($taille, $opacite) {
+    box-shadow: 0 0 $taille rgba($sable, $opacite);
+}
