@@ -1,3 +1,65 @@
+<?php
+/*
+ * AJOUT 3D (équipe 3D) : la page d'accueil devient le configurateur 3D.
+ * Ce bloc est ajouté en haut du fichier. Le code du dev en dessous n'est pas modifié :
+ * - la liste et le panier restent écrits par ObjectsController::list(). configurateur.css
+ *   les cache à l'écran, et configurateur.js les lit pour retrouver le panier en session
+ *   et l'id de chaque objet ;
+ * - les ajouts et les retraits faits dans la 3D passent toujours par ?page=add et ?page=remove ;
+ * - le bouton « Voir ma box et le prix » mène à ?page=box, comme le lien « Voir le chargement » ;
+ * - le « ?v=2 » après le CSS et le JS oblige le navigateur à reprendre la dernière version
+ *   au lieu de celle gardée en mémoire : à augmenter à chaque modification de ces fichiers.
+ */
+?>
+<link rel="stylesheet" href="assets/css/configurateur.css?v=2">
+<link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<!-- Three.js et GSAP chargés depuis Internet -->
+<script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+            "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js"
+        }
+    }
+</script>
+<div class="page intro nuit">
+    <div id="app">
+        <button id="ouvrir">Configurer ma box</button>
+    </div>
+    <aside id="panneau">
+        <div class="panneau-haut">
+            <h2 id="titre-box">Votre box <span id="taille-box">9</span> m³</h2>
+
+            <!-- le choix de la box -->
+            <div id="choix-box">
+                <button data-box="9" aria-pressed="true">9 m³</button>
+                <button data-box="15" aria-pressed="false">15 m³</button>
+                <button data-box="20" aria-pressed="false">20 m³</button>
+            </div>
+
+            <!-- la jauge de remplissage -->
+            <div class="jauge"><div id="jauge-remplie"></div></div>
+            <p id="jauge-texte">Espace utilisé : 0 %</p>
+
+            <p id="message">Cliquez ou glissez un objet dans la box.</p>
+            <a id="voir-box" href="?page=box">Voir ma box et le prix</a>
+        </div>
+        <div class="panneau-bas">
+            <!-- ce qu'il y a dans la box -->
+            <h2>Dans la box</h2>
+            <ul id="contenu"></ul>
+            <button id="vider">Vider la box</button>
+
+            <!-- le catalogue -->
+            <h2>Ajouter un objet</h2>
+            <div id="catalogue"></div>
+        </div>
+    </aside>
+</div>
+<script type="module" src="assets/js/configurateur.js?v=2"></script>
+<?php /* FIN DE L'AJOUT 3D. En dessous, le code du dev, inchangé. */ ?>
 <div class="Library">
     <?php foreach ($objectsByCategory as $categoryName => $objects): ?>
         <section class="library__room">

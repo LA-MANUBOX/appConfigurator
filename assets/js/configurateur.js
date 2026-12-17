@@ -369,7 +369,7 @@ function preparerIntro() {
   controls.enabled = false;
 }
 
-function ouvrir() {
+function ouvrir(direct = false) {
   const box = modelesBox[9];
   boutonOuvrir.disabled = true;
   gsap.to(boutonOuvrir, { autoAlpha: 0, duration: 0.3 });
@@ -413,10 +413,10 @@ function ouvrir() {
     .to(controls.target, { x: 0, y: 0.8, z: PORTE - fin.profondeur / 2, duration: 1, ease: 'power2.inOut' }, 2.3)
     .to(vue, { decalage: (document.querySelector('#panneau').offsetWidth + 50) / 2, duration: 1, ease: 'power2.inOut', onUpdate: redimensionner }, 2.3);
 
-  if (calme) tl.progress(1);
+  if (calme || direct) tl.progress(1);
 }
 
-// 11. Le lien avec le site du dev (PHP) : c'est lui qui garde le panier, en session.
+// 11. Le lien avec le site du dev (PHP) : c'est lui qui garde le panier, en session, et l'écrit dans la page (list.php).
 const idBase = (objet) => 101 + CATALOGUE.indexOf(objet);
 
 let file = Promise.resolve();
@@ -430,15 +430,13 @@ function envoyer(action, objet) {
 }
 
 async function chargerPanier() {
-  const reponse = await fetch('index.php?page=home');
-  const doc = new DOMParser().parseFromString(await reponse.text(), 'text/html');
   const ids = new Map();
-  for (const ligne of doc.querySelectorAll('.library__item')) {
+  for (const ligne of document.querySelectorAll('.library__item')) {
     const nom = ligne.querySelector('.library__name').textContent;
     const id = ligne.querySelector('a').getAttribute('href').match(/id=(\d+)/)[1];
     ids.set(nom, Number(id));
   }
-  for (const ligne of doc.querySelectorAll('.cart__item')) {
+  for (const ligne of document.querySelectorAll('.cart__item')) {
     const [, nom, nombre] = ligne.textContent.trim().match(/^(.*) x(\d+)$/);
     const objet = CATALOGUE[ids.get(nom) - 101];
     if (!objet) continue;
@@ -453,7 +451,7 @@ lienBox.addEventListener('click', async (e) => {
   location.href = lienBox.href;
 });
 
-// 12. Au démarrage : la boucle d'affichage, puis la box 9 fermée
+// 12. Au démarrage : la boucle d'affichage, puis la box 9 fermée (ouverte tout de suite si le panier n'est pas vide)
 let avant = 0;
 renderer.setAnimationLoop((temps) => {
   const ecoule = Math.min((temps - avant) / 1000, 0.1);
@@ -466,4 +464,5 @@ renderer.setAnimationLoop((temps) => {
 await chargerPanier();
 await choisirBox(9);
 preparerIntro();
-boutonOuvrir.addEventListener('click', ouvrir);
+boutonOuvrir.addEventListener('click', () => ouvrir());
+if (document.querySelector('.cart__item')) ouvrir(true);
