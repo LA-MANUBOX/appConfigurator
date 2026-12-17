@@ -1,0 +1,86 @@
+2026-12-10 | add index.php file
+2026-12-10 | initialize project with .gitignore, composer.json, and database.sqlite
+2026-12-10 | add manubox.sql file
+2026-12-10 | add database.sqlite file
+2026-12-10 | add initial controller and model files for application structure
+2026-12-10 | add new model and utility files for application structure
+2026-12-10 | add SQL schema for customers, categories, boxes, objects, quotes, quote_items, and quote_boxes tables
+2026-12-10 | add Database class for PDO connection management
+2026-12-10 | add configuration for DOCUMENT_ROOT constant
+2026-12-10 | enable foreign key checks in SQLite database connection
+2026-12-11 | add CategoriesModel for managing object categories in the database
+2026-12-11 | add index.php to display categories using CategoriesModel
+2026-12-11 | refactor: improve code documentation in CategoriesModel
+2026-12-11 | add ObjectsModel for managing library objects in the database
+2026-12-11 | fix: correct method name and SQL query in ObjectsModel
+2026-12-11 | add: integrate ObjectsModel into index.php for object retrieval
+2026-12-11 | add: implement BoxesModel for managing storage boxes in the database
+2026-12-11 | add: instantiate BoxesModel and retrieve boxes in index.php
+2026-12-11 | add: implement CustomersModel for managing customer data in the database
+2026-12-11 | add: implement LoadingItemModel for managing loading items and their volumes
+2026-12-11 | add: implement QuotesModel for managing quotes in the database
+2026-12-11 | add: implement QuoteItemsModel for managing quote items in the database
+2026-12-11 | fix: ensure execution of query in getQuoteItems method
+2026-12-11 | add: implement QuoteBoxesModel for managing recommended boxes in quotes
+2026-12-11 | fix: update getCustomerByEmail method to return false when no customer is found
+2026-12-11 | refactor: reorganize index.php for improved structure and readability
+2026-12-11 | chore: update database.sqlite with latest schema changes
+2026-12-11 | refactor: remove LoadingItemModel and add new utility files for loading and box recommendation
+2026-12-11 | feat: add LoadingItem class to represent loading lines with quantity and object
+2026-12-11 | feat: add StorageObject class to represent user-defined loading objects
+2026-12-11 | fix: update index
+2026-12-12 | feat: implement Loading class to manage user-selected loading items
+2026-12-13 | feat: add Box class to represent box properties and capacity
+2026-12-13 | feat: implement BoxRecommender class to recommend suitable boxes for loading volume
+2026-12-13 | feat: enhance loading and box recommendation functionality with new StorageObject and Loading classes
+2026-12-13 | feat: add BoxesController to manage box-related functionalities
+2026-12-13 | feat: add QuoteItem class to represent quote items with quantity and associated storage object
+2026-12-13 | feat: add Customer class to represent clients making quote requests
+2026-12-13 | feat: add id property to Box class and update constructor accordingly
+2026-12-13 | feat: add Quote class to represent quote requests with associated customer, items, and boxes
+2026-12-13 | feat: update StorageObject class to allow nullable image property
+2026-12-13 | feat: add ViewUtils class with renderViews method for template rendering
+2026-12-13 | feat: implement BoxesController for box recommendation handling
+2026-12-13 | fix: improve box recommendation logic to handle empty box array
+2026-12-13 | fix: update BoxRecommender class documentation for clarity on volume recommendations
+2026-12-13 | feat: implement recommend method in BoxesController for box volume calculation
+2026-12-13 | feat: add default HTML template for rendering pages
+2026-12-14 | fix: update StorageObject constructor and getImage method to allow nullable image parameter
+2026-12-14 | feat: add recommendation template for box rendering
+2026-12-14 | feat: update index.php to include BoxesController and comment out example code
+2026-12-14 | feat: enhance recommend method in BoxesController to process and recommend boxes based on object dimensions
+2026-12-14 | feat: add loop to add multiple items to loading in recommend method
+2026-12-14 | feat: improve recommend method in BoxRecommender to handle empty box array
+2026-12-14 | feat: update recommendation template to display estimated volume and box options
+2026-12-14 | feat: remove loop for adding multiple items to loading in recommend method
+2026-12-14 | feat: implement ObjectsController to manage object library display
+2026-12-14 | feat: add session counter to track page reloads
+2026-12-14 | feat: sanitize box volume and price output in recommendation template
+2026-12-14 | feat: add whitespace for improved code readability in BoxRecommender
+2026-12-14 | feat: implement add method to track object loading in session
+2026-12-14 | feat: update index.php to manage object display and add new list template for objects
+2026-12-14 | feat: refactor recommend method to dynamically load objects from session and add them to loading
+2026-12-14 | feat: enhance BoxesController to include item details in recommendation view and update ObjectsController to manage item removal from session
+2026-12-14 | feat: enhance recommendation view to display item details and add removal option; update object list for consistency
+2026-12-14 | feat: add form template for quote submission with name, email, and phone fields
+2026-12-14 | feat: add removal option for objects in the list template
+2026-12-14 | feat: add QuotesController to handle quote requests and display quote form
+2026-12-14 | feat: update quote form to include action URL and additional fields for start date and duration
+2026-12-15 | feat: enhance QuotesController to validate and process quote submissions with error handling
+2026-12-15 | feat: update quote form to retain user input and display error messages
+2026-12-15 | feat: update database schema in SQLite file
+2026-12-15 | feat: add route for quote confirmation in index.php
+2026-12-15 | feat: implement quote confirmation flow and add confirmation template
+2026-12-15 | feat: update database schema in SQLite file
+2026-12-15 | feat: update ObjectsController to include cart details in the object list view and adjust redirection after adding/removing objects
+2026-12-15 | feat: enhance create method in QuotesController to handle loading session and improve error handling for object retrieval
+2026-12-15 | feat: add quote request link and continue shopping option in recommendation template
+2026-12-15 | feat: refactor Objects list template for improved structure and readability
+2026-12-15 | feat: update database schema in SQLite file
+2026-12-15 | feat: enhance ObjectsController and list template to include volume estimation and box capacity
+2026-12-15 | feat: update SQLite database file with latest schema changes
+2026-12-15 | feat: enhance list template for better object display and cart information
+2026-12-15 | feat: refactor recommendation template for improved structure and styling
+2026-12-15 | feat: enhance form styling and structure for better user experience
+2026-12-15 | feat: wrap confirmation message in a section for improved structure
+2026-12-15 | feat: improve HTML structure and semantics in default template
