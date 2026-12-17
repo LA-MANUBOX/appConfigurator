@@ -5,6 +5,7 @@
 // le header, le footer et les pages du dev. La page 3D ajoute les siens avec configurateur.css.
 @use "variables" as *;
 @use "header";
+@use "menu";
 @use "footer";
 @use "pages";
 

@@ -9,7 +9,9 @@
              site.css est fabriqué par Sass à partir de assets/scss/site.scss : augmenter le « ?v=… » à chaque modification. */ ?>
     <link rel="stylesheet" href="https://use.typekit.net/rxk7daj.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap">
-    <link rel="stylesheet" href="assets/css/site.css?v=5">
+    <link rel="stylesheet" href="assets/css/site.css?v=7">
+    <?php /* AJOUT (équipe 3D) : ouvre et ferme le menu burger du header */ ?>
+    <script src="assets/js/menu.js?v=2" defer></script>
     
 </head>
 <body>

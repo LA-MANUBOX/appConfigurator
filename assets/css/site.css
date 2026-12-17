@@ -71,6 +71,173 @@
     height: 34px;
   }
 }
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+}
+.menu[hidden] {
+  display: none;
+}
+.menu__fond {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 23, 70, 0.45);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+.menu__panneau {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(420px, 100%);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 34px 30px 12vh;
+  overflow-y: auto;
+  background: #EBE6E2;
+  color: #262626;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.25);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.menu--ouvert .menu__fond {
+  opacity: 1;
+}
+.menu--ouvert .menu__panneau {
+  transform: none;
+}
+.menu__fermer {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  color: #262626;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.menu__fermer:hover {
+  background: rgba(38, 38, 38, 0.08);
+}
+.menu__fermer:focus-visible {
+  outline: 2px solid #001EA6;
+  outline-offset: 2px;
+}
+.menu__marque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #262626;
+  text-decoration: none;
+}
+.menu__marque img {
+  display: block;
+  width: 34px;
+  height: auto;
+}
+.menu__marque span {
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1;
+}
+.menu__marque:focus-visible {
+  outline: 2px solid #001EA6;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.menu__liens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.menu__liens a {
+  position: relative;
+  display: block;
+  padding: 8px 20px 14px;
+  color: #262626;
+  font-family: "aktiv-grotesk-extended", sans-serif;
+  font-size: 20px;
+  text-align: center;
+  text-decoration: none;
+}
+.menu__liens a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 0;
+  height: 3px;
+  background: #262626;
+  transform: translateX(-50%);
+  transition: width 0.25s ease-out;
+}
+.menu__liens a:hover::after, .menu__liens a:focus-visible::after, .menu__liens a[aria-current=page]::after {
+  width: 145px;
+}
+.menu__liens a:focus-visible {
+  outline: none;
+}
+.menu__reseaux {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 8px;
+}
+.menu__reseaux a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #262626;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.menu__reseaux a:hover {
+  transform: scale(1.1);
+}
+.menu__reseaux a:focus-visible {
+  outline: 2px solid #001EA6;
+  outline-offset: 2px;
+}
+
+@media (max-width: 420px) {
+  .menu__liens a {
+    font-size: 17px;
+  }
+  .menu__marque span {
+    font-size: 36px;
+  }
+}
+html.menu-ouvert {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__fond, .menu__panneau, .menu__liens a::after {
+    transition: none;
+  }
+}
 .site-footer {
   padding: 50px 36px 40px;
   background: #262626;
