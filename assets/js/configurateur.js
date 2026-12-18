@@ -513,4 +513,11 @@ await chargerPanier();
 await choisirBox(9);
 preparerIntro();
 boutonOuvrir.addEventListener('click', () => ouvrir());
-if (document.querySelector('.cart__item')) ouvrir(true);
+
+// L'intro se joue quand on arrive sur le configurateur et quand on actualise la page.
+// On la saute seulement si on revient d'une autre page du configurateur (récap, devis) avec des objets dans la box :
+// la personne est en train de configurer, on ne lui refait pas l'intro.
+const navigation = performance.getEntriesByType('navigation')[0];
+const actualise = navigation?.type === 'reload';
+const depuisLeConfigurateur = document.referrer.startsWith(location.origin) || navigation?.type === 'back_forward';
+if (!actualise && depuisLeConfigurateur && document.querySelector('.cart__item')) ouvrir(true);
