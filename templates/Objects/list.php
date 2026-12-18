@@ -13,7 +13,7 @@
  *   (la charte commune est dans assets/scss/_variables.scss) : on modifie le SCSS, pas le CSS.
  */
 ?>
-<link rel="stylesheet" href="assets/css/configurateur.css?v=8">
+<link rel="stylesheet" href="assets/css/configurateur.css?v=11">
 <?php /* les polices (Adobe Fonts et Figtree) sont chargées par templates/default.php, pour toutes les pages */ ?>
 <!-- Three.js et GSAP chargés depuis Internet -->
 <script type="importmap">
@@ -29,8 +29,11 @@
     <div id="app">
         <button id="ouvrir">Configurer ma box</button>
     </div>
-    <p id="aide">Ctrl + molette pour zoomer</p>
+    <!-- l'aide pour zoomer : à la souris sur ordi, en pinçant sur un écran tactile -->
+    <p id="aide"><span class="aide-souris">Ctrl + molette pour zoomer</span><span class="aide-tactile">Pincer pour zoomer</span></p>
     <aside id="panneau">
+        <!-- sur téléphone : la poignée du tiroir (on la touche ou on la fait glisser pour remonter le panneau) -->
+        <button id="poignee" type="button" aria-label="Agrandir le panneau" aria-expanded="false"></button>
         <div class="panneau-haut">
             <h2 id="titre-box">Votre box <span id="taille-box">9</span> m³</h2>
 
@@ -60,7 +63,7 @@
         </div>
     </aside>
 </div>
-<script type="module" src="assets/js/configurateur.js?v=3"></script>
+<script type="module" src="assets/js/configurateur.js?v=6"></script>
 <?php /* FIN DE L'AJOUT 3D. En dessous, le code du dev, inchangé. */ ?>
 <div class="Library">
     <?php foreach ($objectsByCategory as $categoryName => $objects): ?>

@@ -14,12 +14,20 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 zone.appendChild(renderer.domElement);
 
-const vue = { decalage: 0 };
+// sur ordi, la 3D est décalée vers la gauche pour laisser la place au panneau à droite ;
+// sur téléphone et tablette (900 px de large ou moins, comme dans configurateur.scss), le panneau est un tiroir en bas : pas de décalage
+const mobile = matchMedia('(max-width: 900px)');
+const decalageVoulu = () => (mobile.matches ? 0 : (document.querySelector('#panneau').offsetWidth + 50) / 2);
+
+// recul : 0 pendant l'intro, 1 ensuite (la caméra recule si la place libre pour la 3D est étroite, pour que la box tienne en largeur)
+const vue = { decalage: 0, recul: 0 };
 function redimensionner() {
   const l = zone.clientWidth;
   const h = zone.clientHeight;
   renderer.setSize(l, h);
   camera.aspect = l / h;
+  const largeurLibre = l - 2 * vue.decalage; // sur ordi, la place à gauche du panneau
+  camera.zoom = 1 - vue.recul * (1 - Math.min(1, largeurLibre / h / 1.2));
   camera.setViewOffset(l, h, vue.decalage, 0, l, h);
 }
 new ResizeObserver(redimensionner).observe(zone);
@@ -417,7 +425,7 @@ function ouvrir(direct = false) {
     .call(() => page.classList.remove('intro'), null, 2.3)
     .to(camera.position, { x: fin.camera[0], y: fin.camera[1], z: fin.camera[2], duration: 1, ease: 'power2.inOut' }, 2.3)
     .to(controls.target, { x: 0, y: 0.8, z: PORTE - fin.profondeur / 2, duration: 1, ease: 'power2.inOut' }, 2.3)
-    .to(vue, { decalage: (document.querySelector('#panneau').offsetWidth + 50) / 2, duration: 1, ease: 'power2.inOut', onUpdate: redimensionner }, 2.3);
+    .to(vue, { decalage: decalageVoulu(), recul: 1, duration: 1, ease: 'power2.inOut', onUpdate: redimensionner }, 2.3);
 
   if (calme || direct) tl.progress(1);
 }
@@ -457,7 +465,41 @@ lienBox.addEventListener('click', async (e) => {
   location.href = lienBox.href;
 });
 
-// 12. Au démarrage : la boucle d'affichage, puis la box 9 fermée (ouverte tout de suite si le panier n'est pas vide)
+// 12. Sur téléphone : le panneau est un tiroir en bas de l'écran. On touche sa poignée (ou on la fait glisser)
+//     pour le remonter et voir la liste et le catalogue ; la 3D garde la place au-dessus (voir configurateur.scss)
+const poignee = document.querySelector('#poignee');
+function tiroir(ouvert) {
+  page.classList.toggle('tiroir-ouvert', ouvert);
+  poignee.setAttribute('aria-expanded', ouvert);
+  poignee.setAttribute('aria-label', ouvert ? 'Réduire le panneau' : 'Agrandir le panneau');
+}
+let departY = null;
+let aGlisse = false;
+poignee.addEventListener('pointerdown', (e) => {
+  departY = e.clientY;
+  aGlisse = false;
+  try { poignee.setPointerCapture(e.pointerId); } catch { /* le navigateur refuse : on suit le doigt sans « capture » */ }
+});
+poignee.addEventListener('pointermove', (e) => {
+  if (departY === null || Math.abs(e.clientY - departY) < 30) return;
+  tiroir(e.clientY < departY); // vers le haut : on ouvre ; vers le bas : on ferme
+  aGlisse = true;
+  departY = null;
+});
+poignee.addEventListener('pointerup', () => { departY = null; });
+poignee.addEventListener('click', () => {
+  if (aGlisse) { aGlisse = false; return; } // le glissement a déjà fait son effet
+  tiroir(!page.classList.contains('tiroir-ouvert'));
+});
+
+// si l'écran passe d'ordi à téléphone (ou l'inverse), on recalcule le décalage de la 3D
+mobile.addEventListener('change', () => {
+  if (page.classList.contains('intro')) return;
+  vue.decalage = decalageVoulu();
+  redimensionner();
+});
+
+// 13. Au démarrage : la boucle d'affichage, puis la box 9 fermée (ouverte tout de suite si le panier n'est pas vide)
 let avant = 0;
 renderer.setAnimationLoop((temps) => {
   const ecoule = Math.min((temps - avant) / 1000, 0.1);

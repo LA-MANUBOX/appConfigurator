@@ -344,6 +344,7 @@ body:has(.page.nuit) .site-header {
   transition: box-shadow 0.2s ease-out, background 0.2s;
   font-family: "aktiv-grotesk-extended", sans-serif;
   font-size: 16px;
+  white-space: nowrap;
   cursor: pointer;
 }
 #ouvrir:hover, #ouvrir:focus-visible {
@@ -357,6 +358,105 @@ body:has(.page.nuit) .site-header {
     transform: none !important;
   }
   #panneau {
+    transition: none;
+  }
+}
+.aide-tactile {
+  display: none;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .aide-souris {
+    display: none;
+  }
+  .aide-tactile {
+    display: inline;
+  }
+}
+#poignee {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .page {
+    --haut-tiroir: 42%;
+    height: calc(100dvh - var(--hauteur-header, 0px));
+  }
+  .page.tiroir-ouvert {
+    --haut-tiroir: 22%;
+  }
+  #app {
+    transition: bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .page:not(.intro) #app {
+    bottom: calc(100% - var(--haut-tiroir) - 25px);
+  }
+  #panneau {
+    top: var(--haut-tiroir);
+    right: 8px;
+    bottom: 0;
+    left: 8px;
+    width: auto;
+    max-width: 520px;
+    margin: 0 auto;
+    border-bottom: 0;
+    border-radius: 25px 25px 0 0;
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .page.intro #panneau {
+    transform: translateY(calc(100% + 30px));
+  }
+  .panneau-haut {
+    padding-top: 28px;
+  }
+  .panneau-bas {
+    margin-top: 20px;
+  }
+  #poignee {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    width: 120px;
+    height: 28px;
+    padding: 0;
+    transform: translateX(-50%);
+    background: none;
+    border: 0;
+    border-radius: 8px;
+    cursor: grab;
+    touch-action: none;
+  }
+  #poignee::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 36px;
+    height: 4px;
+    margin-left: -18px;
+    border-radius: 2px;
+    background: rgba(38, 38, 38, 0.3);
+  }
+  #poignee:focus-visible {
+    outline: 2px solid #001EA6;
+    outline-offset: -2px;
+  }
+  #aide {
+    left: 16px;
+    bottom: calc(100% - var(--haut-tiroir) + 12px);
+    transition: opacity 0.8s ease-out, bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .page.tiroir-ouvert #aide {
+    opacity: 0;
+  }
+  #app.depot::after {
+    inset: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app, #aide {
     transition: none;
   }
 }

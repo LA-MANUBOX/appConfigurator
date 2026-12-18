@@ -318,6 +318,7 @@ body:has(.page.nuit) .site-header { background-color: #191b2a; }
     transition: box-shadow 0.2s ease-out, background 0.2s;
     font-family: $police-titre;
     font-size: 16px;
+    white-space: nowrap; // « Configurer ma box » sur une seule ligne, même sur téléphone
     cursor: pointer;
 
     &:hover, &:focus-visible {
@@ -331,4 +332,94 @@ body:has(.page.nuit) .site-header { background-color: #191b2a; }
 @media (prefers-reduced-motion: reduce) {
     #catalogue button, #catalogue img { transform: none !important; }
     #panneau { transition: none; }
+}
+
+// ---------- sur téléphone et tablette : la 3D en haut, le panneau en tiroir en bas (maquette Figma « Mobile 3D ») ----------
+
+// l'aide : « Pincer pour zoomer » sur un écran tactile, « Ctrl + molette » ailleurs
+.aide-tactile { display: none; }
+@media (hover: none) and (pointer: coarse) {
+    .aide-souris { display: none; }
+    .aide-tactile { display: inline; }
+}
+
+// la poignée du tiroir n'existe que sur téléphone
+#poignee { display: none; }
+
+@media (max-width: 900px) { // la même limite que « mobile » dans configurateur.js
+    .page {
+        --haut-tiroir: 42%; // où commence le tiroir replié (en % de la page 3D)
+        height: calc(100dvh - var(--hauteur-header, 0px)); // la barre d'adresse du téléphone ne cache pas le bas
+
+        &.tiroir-ouvert { --haut-tiroir: 22%; }
+    }
+
+    // la 3D : tout l'écran pendant l'intro, puis la partie au-dessus du tiroir (un peu dessous, derrière ses coins arrondis)
+    #app { transition: bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .page:not(.intro) #app { bottom: calc(100% - var(--haut-tiroir) - 25px); }
+
+    // le panneau devient un tiroir collé en bas, qui monte à la fin de l'intro
+    #panneau {
+        top: var(--haut-tiroir);
+        right: 8px;
+        bottom: 0;
+        left: 8px;
+        width: auto;
+        max-width: 520px; // sur tablette, le tiroir garde une largeur de téléphone, au centre
+        margin: 0 auto;
+        border-bottom: 0;
+        border-radius: $arrondi-grand $arrondi-grand 0 0;
+        transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), top 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        .page.intro & { transform: translateY(calc(100% + 30px)); }
+    }
+    .panneau-haut { padding-top: 28px; } // la place de la poignée
+    .panneau-bas { margin-top: 20px; }
+
+    // la poignée : une barre grise en haut du tiroir, dans une zone assez grande pour le doigt
+    #poignee {
+        display: block;
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 50%;
+        width: 120px;
+        height: 28px;
+        padding: 0;
+        transform: translateX(-50%);
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        cursor: grab;
+        touch-action: none; // le glissement du doigt sert au tiroir, pas au défilement de la page
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 36px;
+            height: 4px;
+            margin-left: -18px;
+            border-radius: 2px;
+            background: rgba($noir-doux, 0.3);
+        }
+        &:focus-visible { outline: 2px solid $cobalt; outline-offset: -2px; }
+    }
+
+    // l'aide se pose juste au-dessus du tiroir, et disparaît quand on le remonte
+    #aide {
+        left: 16px;
+        bottom: calc(100% - var(--haut-tiroir) + 12px);
+        transition: opacity 0.8s ease-out, bottom 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+        .page.tiroir-ouvert & { opacity: 0; }
+    }
+
+    // la zone de dépôt du glisser-déposer prend toute la 3D
+    #app.depot::after { inset: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #app, #aide { transition: none; }
 }
