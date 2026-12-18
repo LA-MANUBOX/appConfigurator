@@ -1,1 +1,4 @@
 /vendor/
+
+# AJOUT équipe 3D : les modules npm (Sass), qu'on réinstalle avec « npm install »
+/node_modules/

@@ -1,0 +1,12 @@
+{
+  "name": "manubox-configurateur",
+  "private": true,
+  "description": "Compile le SCSS de la charte Manubox (assets/scss) en CSS (assets/css)",
+  "scripts": {
+    "sass": "sass assets/scss:assets/css --no-source-map",
+    "sass:watch": "sass --watch assets/scss:assets/css --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^2.1.0"
+  }
+}

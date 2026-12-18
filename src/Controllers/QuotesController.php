@@ -175,10 +175,49 @@ class QuotesController
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }
 
+    // AJOUT (équipe 3D) : la card de droite du formulaire (box recommandée et objets), comme sur la maquette.
+    // C'est le même calcul que plus haut (envoi du formulaire), refait ici quand on arrive sur la page sans l'avoir envoyé.
+    if (!isset($loading)) {
+        $loading = new Loading();
+
+        foreach ($_SESSION['loading'] ?? [] as $id => $quantity) {
+            $objectRow = $this->objectsModel->getObject($id);
+
+            if (!$objectRow) {
+                continue;
+            }
+
+            $object = new StorageObject(
+                $objectRow['id'],
+                $objectRow['name'],
+                $objectRow['length_cm'],
+                $objectRow['width_cm'],
+                $objectRow['height_cm'],
+                $objectRow['image']
+            );
+
+            for ($i = 0; $i < $quantity; $i++) {
+                $loading->addItem($object);
+            }
+        }
+
+        $volume = $loading->calculateTotalVolume(FILL_COEFFICIENT);
+
+        $boxes = [];
+        foreach ($this->boxesModel->getBoxes() as $row) {
+            $boxes[] = new Box($row['id'], $row['volume_m3'], $row['monthly_price']);
+        }
+
+        $boxRecommended = (new BoxRecommender())->recommend($volume, $boxes);
+    }
+    $items = $loading->getItems();
+    // FIN DE L'AJOUT
+
     $title = 'Devis Manubox';
     $heading = 'Demander un devis';
 
-    ViewUtils::renderViews('quotes/form', compact('title', 'heading', 'errors', 'old'));
+    // AJOUT (équipe 3D) : 'items', 'volume' et 'boxRecommended' ajoutés pour la card du formulaire
+    ViewUtils::renderViews('quotes/form', compact('title', 'heading', 'errors', 'old', 'items', 'volume', 'boxRecommended'));
     }
 
     public function show()
@@ -204,7 +243,7 @@ class QuotesController
         $boxes = $this->quoteBoxesModel->getQuoteBoxes($quote_id);
 
         $title = 'Devis enregistré';
-        $heading = 'Vote demande de devis';
+        $heading = 'Votre demande de devis'; // AJOUT (équipe 3D) : faute corrigée (« Vote » → « Votre »)
 
         ViewUtils::renderViews('quotes/confirmation', compact('title', 'heading', 'quote', 'items', 'boxes'));
     }

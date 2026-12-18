@@ -1,0 +1,38 @@
+// La charte commune de Manubox : les couleurs, les fonds, les polices et les arrondis de la maquette Figma.
+// Un seul endroit à modifier : chaque fichier SCSS du site la reprend avec @use "variables" as *;
+// Le « _ » au début du nom veut dire que ce fichier ne donne pas de CSS tout seul : il sert aux autres.
+
+// les couleurs
+$sable: #EBE6E2;
+$sable-fonce: #D5D0CC;
+$noir-doux: #262626;
+$nuit: #101746;
+$cobalt: #001EA6;
+$rouge: #7d0a0a;
+$rose: #FE58A8;
+$gris-bleu: #93919F; // les lignes de séparation et le bord des champs
+$blanc: #fff;
+$noir: #000;
+
+// les fonds : le jour (configurateur) et la pénombre de l'intro
+$fond: radial-gradient(104% 104% at 37% 50%, $sable 0%, #93919F 42%, #383B56 100%);
+$fond-intro: radial-gradient(104% 104% at 50% 50%, #3C3C40 0%, $noir-doux 42%, #16182B 100%);
+
+// l'effet verre : le sable, plus ou moins transparent
+$verre: rgba($sable, 0.15);
+$verre-leger: rgba($sable, 0.1);
+$bord: rgba($sable, 0.2);
+
+// les cards du catalogue
+$carte: #fafafa;
+$carte-bord: #adadad;
+$carte-bord-survol: #8f8b84;
+
+// les polices
+$police-titre: "aktiv-grotesk-extended", sans-serif;
+$police-sous-titre: "manifold-extd-cf", sans-serif;
+$police-texte: "Figtree", system-ui, sans-serif;
+
+// les arrondis
+$arrondi-grand: 25px;
+$arrondi-bouton: 12px;
