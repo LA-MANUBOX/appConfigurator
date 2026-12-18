@@ -63,7 +63,7 @@
         </div>
     </aside>
 </div>
-<script type="module" src="assets/js/configurateur.js?v=6"></script>
+<script type="module" src="assets/js/configurateur.js?v=7"></script>
 <?php /* FIN DE L'AJOUT 3D. En dessous, le code du dev, inchangé. */ ?>
 <div class="Library">
     <?php foreach ($objectsByCategory as $categoryName => $objects): ?>
