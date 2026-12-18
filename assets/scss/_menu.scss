@@ -1,0 +1,163 @@
+// Le menu qu'ouvre le burger, refait d'après celui du site WordPress : un panneau sable qui arrive par la droite,
+// avec le logo et « MANUBOX » en haut, les liens au milieu et les réseaux en bas.
+// Le HTML est dans templates/header.php, l'ouverture et la fermeture dans assets/js/menu.js.
+@use "variables" as *;
+
+.menu {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    &[hidden] { display: none; }
+
+    // le voile sombre derrière le panneau (un clic dessus ferme le menu)
+    &__fond {
+        position: absolute;
+        inset: 0;
+        background: rgba($nuit, 0.45);
+        opacity: 0;
+        transition: opacity 0.3s ease-out;
+    }
+
+    &__panneau {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(420px, 100%);
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        padding: 34px 30px 12vh;
+        overflow-y: auto;
+        background: $sable;
+        color: $noir-doux;
+        box-shadow: -20px 0 60px rgba($noir, 0.25);
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    &--ouvert &__fond { opacity: 1; }
+    &--ouvert &__panneau { transform: none; }
+
+    &__fermer {
+        position: absolute;
+        top: 22px;
+        right: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+        background: none;
+        border: 0;
+        border-radius: 8px;
+        color: $noir-doux;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover { background: rgba($noir-doux, 0.08); }
+        &:focus-visible { outline: 2px solid $cobalt; outline-offset: 2px; }
+    }
+
+    // le logo et « MANUBOX »
+    &__marque {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        color: $noir-doux;
+        text-decoration: none;
+
+        img { display: block; width: 34px; height: auto; }
+
+        span {
+            font-family: $police-titre;
+            font-weight: 700;
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        &:focus-visible { outline: 2px solid $cobalt; outline-offset: 6px; border-radius: 4px; }
+    }
+
+    // les liens : la page où l'on est est soulignée d'un trait épais, les autres au survol
+    &__liens {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+
+        a {
+            position: relative;
+            display: block;
+            padding: 8px 20px 14px;
+            color: $noir-doux;
+            font-family: $police-titre;
+            font-size: 20px;
+            text-align: center;
+            text-decoration: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                width: 0;
+                height: 3px;
+                background: $noir-doux;
+                transform: translateX(-50%);
+                transition: width 0.25s ease-out;
+            }
+
+            &:hover::after,
+            &:focus-visible::after,
+            &[aria-current="page"]::after { width: 145px; }
+
+            &:focus-visible { outline: none; }
+        }
+    }
+
+    // les réseaux : des ronds noirs
+    &__reseaux {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        gap: 8px;
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: $noir-doux;
+            border-radius: 50%;
+            transition: transform 0.2s;
+
+            &:hover { transform: scale(1.1); }
+            &:focus-visible { outline: 2px solid $cobalt; outline-offset: 2px; }
+        }
+    }
+}
+
+// sur téléphone : des liens un peu plus petits, pour que « Politique de confidentialité » tienne sur une ligne
+@media (max-width: 420px) {
+    .menu__liens a { font-size: 17px; }
+    .menu__marque span { font-size: 36px; }
+}
+
+// la page ne défile pas derrière le menu ouvert
+html.menu-ouvert { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+    .menu__fond, .menu__panneau, .menu__liens a::after { transition: none; }
+}
